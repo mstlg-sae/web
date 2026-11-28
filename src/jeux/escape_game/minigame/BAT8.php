@@ -122,7 +122,7 @@
 
     <div class="boutons">
       <button class="valider" onclick="valider()">Valider</button>
-      <button class="passer">Passer</button>
+      <button class="passer" onclick="passer()">Passer</button>
     </div>
 
     <p id="message"></p>
@@ -151,6 +151,10 @@ function valider() {
   } else {
     afficher("Raté, essaie encore.", "rate");
   }
+}
+
+function passer() {
+  afficher("Énigme passée.", "");
 }
 </script>
 </body>
