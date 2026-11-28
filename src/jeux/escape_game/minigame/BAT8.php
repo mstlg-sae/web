@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <title>Énigme 8</title>
+  <!-- Les deux polices du site BIT//ARCADE -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
+  <style>
+    /* Couleurs de la charte (web/src/assets/style.css) */
+    body {
+      background: #0f1015;
+      color: #e8e9ee;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+  </style>
 </head>
 <body>
 
