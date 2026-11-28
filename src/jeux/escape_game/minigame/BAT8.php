@@ -121,11 +121,37 @@
     </div>
 
     <div class="boutons">
-      <button class="valider">Valider</button>
+      <button class="valider" onclick="valider()">Valider</button>
       <button class="passer">Passer</button>
     </div>
 
     <p id="message"></p>
   </div>
+
+<script>
+// Transforme ce que le joueur tape en nombre ("1,20" -> 1.2)
+function lire(id) {
+  return Number(document.getElementById(id).value.replace(",", "."));
+}
+
+// Affiche un message avec une couleur (classe CSS "rate" ou "bravo")
+function afficher(texte, classe) {
+  const message = document.getElementById("message");
+  message.textContent = texte;
+  message.className = classe;
+}
+
+function valider() {
+  const a = lire("rep1");
+  const b = lire("rep2");
+
+  // Les deux ordres sont acceptés : 4 et -3, ou -3 et 4
+  if ((a == 4 && b == -3) || (a == -3 && b == 4)) {
+    afficher("Bravo !", "bravo");
+  } else {
+    afficher("Raté, essaie encore.", "rate");
+  }
+}
+</script>
 </body>
 </html>
