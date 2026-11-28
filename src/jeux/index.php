@@ -40,10 +40,11 @@ include("./../function/php_lib.php");
         <div class="bloc">
           <article class="blocjeux">
             <div class="blocjeu"><span>Genre 1 / Genre 2 si ya</span></div>
-            <h3>nom du jeu</h3>
-            <p>description du jeu</p>
-            <p class="touches">comment jouer au jeu touches tsa</p>
-            <span class="bouton indisponible">Bientôt disponible</span>
+            <h3>ESCAPE GAME</h3>
+            <p>Vous entrez au campus de L'IUT de Vélizy pour en sortir vous devez trouver la sortie en résolvant des énigmes mathématique.</p>
+            <p class="touches">clicke sur un batiment de la carte pour voir les énigmes et les résoudre dans le temps impartie</p>
+            <span class="bouton indisponible">Disponible</span>
+            <a href="./escape_game/index.php" class="bouton">JOUER</a>
           </article>
           <article class="blocjeux">
             <div class="blocjeu"><span>Genre 1 / Genre 2 si ya</span></div>
