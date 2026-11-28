@@ -148,6 +148,7 @@ function valider() {
   // Les deux ordres sont acceptés : 4 et -3, ou -3 et 4
   if ((a == 4 && b == -3) || (a == -3 && b == 4)) {
     afficher("Bravo !", "bravo");
+    terminer("ok");
   } else {
     afficher("Raté, essaie encore.", "rate");
   }
@@ -155,6 +156,14 @@ function valider() {
 
 function passer() {
   afficher("Énigme passée.", "");
+  terminer("skip");
+}
+
+function terminer(resultat) {
+  // On retient le résultat : la carte le relira pour savoir où en est le joueur
+  localStorage.setItem("escape_BAT8", resultat);
+  // On prévient la carte (la page qui contient l'iframe)
+  window.parent.postMessage("enigme-finie", "*");
 }
 </script>
 </body>
