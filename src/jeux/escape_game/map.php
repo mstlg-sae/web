@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escape Game Vel2</title>
+    <title>Escape Game · BIT//ARCADE</title>
 </head>
 <body>
     <div class="carte">
