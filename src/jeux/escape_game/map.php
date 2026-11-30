@@ -29,7 +29,7 @@
 
             
         </map>
-        <img src="./assets/map.png" usemap="#primary" alt="Plan de l'iut de velizy">*
+        <img src="./assets/map.png" usemap="#primary" alt="Plan de l'iut de velizy">
     </div>
     <?php
     // Récupération de la minigame depuis les paramètres de l'URL
