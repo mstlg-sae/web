@@ -19,6 +19,7 @@
 
         .defi { margin-top: 32px; }
         .defi h2 { color: var(--accent); }
+        .iframe_minigame { width: 100%; max-width: 560px; height: 440px; border: 0; }
     </style>
 </head>
 <body>
