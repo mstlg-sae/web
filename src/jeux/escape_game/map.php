@@ -38,7 +38,6 @@
         echo "<div class='defi' id='minigame'>";
         echo "<h1>Défi n°" .$minigame. "</h1>";
         // Ajoutez ici le contenu de votre minigame
-        echo "<p>Contenu de la minigame " . $minigame . "...</p>";
         echo "<iframe src='./minigame/BAT".$minigame.".php' title='Enigme numéro ".$minigame."' class='iframe_minigame'></iframe>";
         echo "</div>";
     } else {
