@@ -20,6 +20,10 @@
         .defi { margin-top: 32px; }
         .defi h2 { color: var(--accent); }
         .iframe_minigame { width: 100%; max-width: 560px; height: 440px; border: 0; }
+
+        /* Le calque ne bloque pas la souris : les zones restent cliquables */
+        .plan { position: relative; width: 873px; }
+        #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
     </style>
 </head>
 <body>
@@ -59,7 +63,11 @@
 
             
         </map>
-        <img src="./assets/map.png" usemap="#primary" alt="Plan de l'iut de velizy">
+        <div class="plan">
+            <img src="./assets/map.png" usemap="#primary" alt="Plan de l'iut de velizy">
+            <!-- Calque où l'on dessine le contour du bâtiment survolé -->
+            <svg id="contour" width="873" height="553"></svg>
+        </div>
     </div>
     <?php
     // Récupération de la minigame depuis les paramètres de l'URL
