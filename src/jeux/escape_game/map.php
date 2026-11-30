@@ -47,7 +47,7 @@
             <!--bat 3-->
             <area shape="rect" coords="360,92,724,285" href="?minigame=3#minigame" alt="Aller à l'énigme du batiment 3 : Bastie">
             <!--bat4-->
-            <area shape="rect" coords="70,377,220,446" href="?minigame=4#minigame" alt="Aller à l'énigme du batiment 4 : ST EXUPERY">
+            <area shape="poly" coords="98,390,108,390,108,383,141,383,142,378,158,378,159,384,169,384,168,392,222,394,220,466,166,465,165,460,71,457" href="?minigame=4#minigame" alt="Aller à l'énigme du batiment 4 : ST EXUPERY">
             <!--bat5-->
             <area shape="rect" coords="480,330,621,381" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
             <area shape="rect" coords="533,381,670,430" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
