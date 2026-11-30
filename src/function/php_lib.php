@@ -6,6 +6,11 @@ $base = "sae";
 $table_user = "Users";
 $table_role = "role";
 $base_role_signup = "user";
+# doublon mais pour la co escape game / non regression
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '!sae26!');
+define('DB_NAME', 'sae'); 
 # -----
 function display($a) {
 	echo "<pre>";
