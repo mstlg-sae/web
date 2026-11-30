@@ -55,7 +55,7 @@
             <!--BAT 7-->
             <area shape="rect" coords="535,472,700,522" href="?minigame=7#minigame" alt="Aller à l'énigme du batiment 7 : Ancien loge du gardien">
             <!--bat 8-->
-            <area shape="rect" coords="238,461,333,492" href="?minigame=8#minigame" alt="Aller à l'énigme du batiment 8 : Batiment modulaire (BDE)">
+            <area shape="poly" coords="238,462,333,463,333,492,341,492,340,522,221,520,221,491,238,491" href="?minigame=8#minigame" alt="Aller à l'énigme du batiment 8 : Batiment modulaire (BDE)">
 
             
         </map>
