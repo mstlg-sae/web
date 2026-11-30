@@ -12,6 +12,7 @@
 
         .jeu { text-align: center; padding-block: 32px 48px; }
         .jeu h1 { font-size: 32px; margin: 0 0 8px; }
+        .consigne { color: var(--muted); margin-bottom: 24px; }
     </style>
 </head>
 <body>
@@ -30,6 +31,7 @@
     <main class="jeu">
     <div class="conteneur">
     <h1>Escape Game</h1>
+    <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
     <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,275,254" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
@@ -64,8 +66,6 @@
         // Ajoutez ici le contenu de votre minigame
         echo "<iframe src='./minigame/BAT".$minigame.".php' title='Enigme numéro ".$minigame."' class='iframe_minigame'></iframe>";
         echo "</div>";
-    } else {
-        echo "<h1>Sélectionner un bâtiment pour lancer un mini jeu</h1>";
     }
     // injection bouton sucess
     ?>
