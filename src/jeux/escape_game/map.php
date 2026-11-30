@@ -84,6 +84,25 @@
     ?>
     </div>
     </main>
+    <script>
+        const contour = document.getElementById("contour");
+
+        // Dessine la forme d'une zone <area> à partir de ses coordonnées
+        function dessiner(zone) {
+            const c = zone.coords.split(",");
+            if (zone.shape === "circle") {
+                contour.innerHTML = `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`;
+            } else if (zone.shape === "rect") {
+                contour.innerHTML = `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}"/>`;
+            } else {
+                contour.innerHTML = `<polygon points="${zone.coords}"/>`;
+            }
+        }
+
+        for (const zone of document.querySelectorAll("area")) {
+            zone.addEventListener("mouseover", () => dessiner(zone));
+        }
+    </script>
     <footer>
         <div class="conteneur">
             <span>BIT//ARCADE</span>
