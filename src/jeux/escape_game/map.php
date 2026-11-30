@@ -41,7 +41,7 @@
     <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
     <div class="carte">
         <map name="primary">
-            <area shape="rect" coords="244,94,275,254" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
+            <area shape="rect" coords="244,94,286,253" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
             <!--bat 2 dd rect-->
             <area shape="rect" coords="232,253,359,292" href="?minigame=2#minigame" alt="Aller à l'énigme du batiment 2 : Boucher">
             <area shape="rect" coords="282,292,359,387" href="?minigame=2#minigame" alt="Aller à l'énigme du batiment 2 : Boucher">
