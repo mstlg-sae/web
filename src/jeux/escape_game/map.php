@@ -42,9 +42,8 @@
     <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,286,253" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
-            <!--bat 2 dd rect-->
-            <area shape="rect" coords="232,253,359,292" href="?minigame=2#minigame" alt="Aller à l'énigme du batiment 2 : Boucher">
-            <area shape="rect" coords="282,292,359,387" href="?minigame=2#minigame" alt="Aller à l'énigme du batiment 2 : Boucher">
+            <!--bat 2-->
+            <area shape="poly" coords="232,253,359,253,359,387,282,387,282,292,232,292" href="?minigame=2#minigame" alt="Aller à l'énigme du batiment 2 : Boucher">
             <!--bat 3-->
             <area shape="rect" coords="360,92,724,285" href="?minigame=3#minigame" alt="Aller à l'énigme du batiment 3 : Bastie">
             <!--bat4-->
