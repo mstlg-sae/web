@@ -49,9 +49,7 @@
             <!--bat4-->
             <area shape="poly" coords="98,390,108,390,108,383,141,383,142,378,158,378,159,384,169,384,168,392,222,394,220,466,166,465,165,460,71,457" href="?minigame=4#minigame" alt="Aller à l'énigme du batiment 4 : ST EXUPERY">
             <!--bat5-->
-            <area shape="rect" coords="480,330,621,381" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
-            <area shape="rect" coords="533,381,670,430" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
-            <area shape="rect" coords="451,364,479,372" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
+            <area shape="poly" coords="480,332,622,336,621,376,634,377,634,382,672,383,670,431,532,426,533,385,549,385,549,380,480,378,480,372,451,371,451,365,480,365" href="?minigame=5#minigame" alt="Aller à l'énigme du batiment 5 : MERMOZ">
             <!--CERCLE 414 434 60 (bat6)-->
             <area shape="circle" coords="414,434,60" href="?minigame=6#minigame" alt="Aller à l'énigme du batiment 6 : BLERIOT">
             <!--BAT 7-->
