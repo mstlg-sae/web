@@ -24,6 +24,7 @@
         /* Le calque ne bloque pas la souris : les zones restent cliquables */
         .plan { position: relative; width: 873px; }
         #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
+        #contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
     </style>
 </head>
 <body>
