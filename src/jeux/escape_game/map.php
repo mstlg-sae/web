@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Game · BIT//ARCADE</title>
+    <!-- Le style commun du site BIT//ARCADE -->
+    <link rel="stylesheet" href="./../../assets/style.css">
+    <style>
+        /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
+        .carte img { display: block; max-width: none; }
+    </style>
 </head>
 <body>
     <div class="carte">
