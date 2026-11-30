@@ -13,6 +13,8 @@
         .jeu { text-align: center; padding-block: 32px 48px; }
         .jeu h1 { font-size: 32px; margin: 0 0 8px; }
         .consigne { color: var(--muted); margin-bottom: 24px; }
+
+        .carte { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; }
     </style>
 </head>
 <body>
