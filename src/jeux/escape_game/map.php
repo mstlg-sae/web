@@ -11,6 +11,7 @@
         .carte img { display: block; max-width: none; }
 
         .jeu { text-align: center; padding-block: 32px 48px; }
+        .jeu h1 { font-size: 32px; margin: 0 0 8px; }
     </style>
 </head>
 <body>
@@ -28,6 +29,7 @@
     </header>
     <main class="jeu">
     <div class="conteneur">
+    <h1>Escape Game</h1>
     <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,275,254" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
