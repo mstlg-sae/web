@@ -9,6 +9,8 @@
     <style>
         /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
         .carte img { display: block; max-width: none; }
+
+        .jeu { text-align: center; padding-block: 32px 48px; }
     </style>
 </head>
 <body>
@@ -24,6 +26,8 @@
             </nav>
         </div>
     </header>
+    <main class="jeu">
+    <div class="conteneur">
     <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,275,254" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
@@ -63,6 +67,8 @@
     }
     // injection bouton sucess
     ?>
+    </div>
+    </main>
     <footer>
         <div class="conteneur">
             <span>BIT//ARCADE</span>
