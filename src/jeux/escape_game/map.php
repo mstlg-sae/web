@@ -12,6 +12,18 @@
     </style>
 </head>
 <body>
+    <header>
+        <div class="conteneur">
+            <a class="logo" href="./../../index.php">
+                <img src="./../../assets/logo.png" alt="Logo BIT//ARCADE">
+                <span>BIT//ARCADE</span>
+            </a>
+            <nav>
+                <a href="./../../index.php">Accueil</a>
+                <a href="./../index.php" class="actif">Jeux</a>
+            </nav>
+        </div>
+    </header>
     <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,275,254" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
