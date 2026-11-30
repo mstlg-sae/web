@@ -121,6 +121,7 @@
 
     <div class="boutons">
       <button class="valider" onclick="valider()">Valider</button>
+      <button class="passer" onclick="passer()">Passer</button>
     </div>
 
     <p id="message"></p>
@@ -143,9 +144,22 @@ function valider() {
   // La bonne réponse est 28
   if (lire("rep1") == 28) {
     afficher("Bravo !", "bravo");
+    terminer("ok");
   } else {
     afficher("Raté, essaie encore.", "rate");
   }
+}
+
+function passer() {
+  afficher("Énigme passée.", "");
+  terminer("skip");
+}
+
+function terminer(resultat) {
+  // On retient le résultat : la carte le relira pour savoir où en est le joueur
+  localStorage.setItem("escape_BAT6", resultat);
+  // On prévient la carte (la page qui contient l'iframe)
+  window.parent.postMessage("enigme-finie", "*");
 }
 </script>
 </body>
