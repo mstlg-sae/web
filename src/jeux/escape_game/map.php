@@ -16,6 +16,9 @@
 
         .carte { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto;
                  padding: 12px; background: #fff; border: 4px solid var(--accent); }
+
+        .defi { margin-top: 32px; }
+        .defi h2 { color: var(--accent); }
     </style>
 </head>
 <body>
@@ -65,7 +68,7 @@
     if (isset($_GET['minigame'])) {
         $minigame = intval(htmlspecialchars($_GET["minigame"]));
         echo "<div class='defi' id='minigame'>";
-        echo "<h1>Défi n°" .$minigame. "</h1>";
+        echo "<h2>Défi n°" .$minigame. "</h2>";
         // Ajoutez ici le contenu de votre minigame
         echo "<iframe src='./minigame/BAT".$minigame.".php' title='Enigme numéro ".$minigame."' class='iframe_minigame'></iframe>";
         echo "</div>";
