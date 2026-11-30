@@ -101,6 +101,7 @@
 
         for (const zone of document.querySelectorAll("area")) {
             zone.addEventListener("mouseover", () => dessiner(zone));
+            zone.addEventListener("mouseout", () => contour.innerHTML = "");
         }
     </script>
     <footer>
