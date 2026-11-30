@@ -125,5 +125,29 @@
 
     <p id="message"></p>
   </div>
+
+<script>
+// Transforme ce que le joueur tape en nombre ("1,20 €" -> 1.2)
+function lire(id) {
+  const texte = document.getElementById(id).value.replace("€", "").trim();
+  return Number(texte.replace(",", "."));
+}
+
+// Affiche un message avec une couleur (classe CSS "rate" ou "bravo")
+function afficher(texte, classe) {
+  const message = document.getElementById("message");
+  message.textContent = texte;
+  message.className = classe;
+}
+
+function valider() {
+  // La bonne réponse est 1,20 €
+  if (lire("rep1") == 1.2) {
+    afficher("Bravo !", "bravo");
+  } else {
+    afficher("Raté, essaie encore.", "rate");
+  }
+}
+</script>
 </body>
 </html>
