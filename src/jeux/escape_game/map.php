@@ -63,6 +63,12 @@
     }
     // injection bouton sucess
     ?>
+    <footer>
+        <div class="conteneur">
+            <span>BIT//ARCADE</span>
+            <span class="page">Escape Game</span>
+        </div>
+    </footer>
 </body>
 
 </html>
