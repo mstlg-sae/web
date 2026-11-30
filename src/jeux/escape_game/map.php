@@ -102,6 +102,9 @@
         for (const zone of document.querySelectorAll("area")) {
             zone.addEventListener("mouseover", () => dessiner(zone));
             zone.addEventListener("mouseout", () => contour.innerHTML = "");
+            // Même effet quand on se déplace au clavier avec Tab
+            zone.addEventListener("focus", () => dessiner(zone));
+            zone.addEventListener("blur", () => contour.innerHTML = "");
         }
     </script>
     <footer>
