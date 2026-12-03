@@ -1,3 +1,8 @@
+<?php
+include("./function/lib_escape.php");
+# override root
+$root_folder = "./../../";
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,27 +10,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Game · BIT//ARCADE</title>
     <!-- Le style commun du site BIT//ARCADE -->
-    <link rel="stylesheet" href="./../../assets/style.css">
-    <style>
-        /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
-        .carte img { display: block; max-width: none; }
+    <?php
+    echo '<link rel="stylesheet" href="'.$root_folder.'assets/style.css">';
+    ?>
+    
+    <!-- Autre css -->
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./assets/map.css">
+    <script src="./function/lib.js"></script>
+    <script>
+        window.onload = area_listen;
+    </script>
 
-        .jeu { text-align: center; padding-block: 32px 48px; }
-        .jeu h1 { font-size: 32px; margin: 0 0 8px; }
-        .consigne { color: var(--muted); margin-bottom: 24px; }
-
-        .carte { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto;
-                 padding: 12px; background: #fff; border: 4px solid var(--accent); }
-
-        .defi { margin-top: 32px; }
-        .defi h2 { color: var(--accent); }
-        .iframe_minigame { width: 100%; max-width: 560px; height: 440px; border: 0; }
-
-        /* Le calque ne bloque pas la souris : les zones restent cliquables */
-        .plan { position: relative; width: 873px; }
-        #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
-        #contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
-    </style>
 </head>
 <body>
     <header>
@@ -84,29 +80,7 @@
     ?>
     </div>
     </main>
-    <script>
-        const contour = document.getElementById("contour");
 
-        // Dessine la forme d'une zone <area> à partir de ses coordonnées
-        function dessiner(zone) {
-            const c = zone.coords.split(",");
-            if (zone.shape === "circle") {
-                contour.innerHTML = `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`;
-            } else if (zone.shape === "rect") {
-                contour.innerHTML = `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}"/>`;
-            } else {
-                contour.innerHTML = `<polygon points="${zone.coords}"/>`;
-            }
-        }
-
-        for (const zone of document.querySelectorAll("area")) {
-            zone.addEventListener("mouseover", () => dessiner(zone));
-            zone.addEventListener("mouseout", () => contour.innerHTML = "");
-            // Même effet quand on se déplace au clavier avec Tab
-            zone.addEventListener("focus", () => dessiner(zone));
-            zone.addEventListener("blur", () => contour.innerHTML = "");
-        }
-    </script>
     <footer>
         <div class="conteneur">
             <span>BIT//ARCADE</span>

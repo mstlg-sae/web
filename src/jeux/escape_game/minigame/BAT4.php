@@ -1,3 +1,6 @@
+<?php
+include("./../function/lib_escape.php");
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +9,7 @@
   <!-- Les deux polices du site BIT//ARCADE -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
   <link rel="stylesheet" href="./../assets/styles.css">
-  <script src="./../assets/lib.js"></script>
+  <script src="./../function/lib.js"></script>
 </head>
 <body>
 
