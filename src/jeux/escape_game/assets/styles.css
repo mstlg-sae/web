@@ -1,0 +1,99 @@
+body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f1015;
+      color: #e8e9ee;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* La carte de l'énigme */
+    .enigme {
+      width: 90%;
+      max-width: 460px;
+      padding: 28px;
+      background: #1a1c24;
+      border: 1px solid #2b3142;
+    }
+
+    .numero {
+      margin: 0;
+      color: #c8f56a;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 6px 0 20px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 0 0 20px;
+      color: #9aa0ad;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .champs {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background: #0f1015;
+      color: #e8e9ee;
+      border: 1px solid #2b3142;
+      font: inherit;
+      font-size: 18px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #c8f56a;
+    }
+
+    .boutons {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .15s, border-color .15s;
+    }
+
+    .valider {
+      background: #c8f56a;
+      color: #0f1015;
+      border: 1px solid #c8f56a;
+    }
+    .valider:hover { opacity: .85; }
+
+    .passer {
+      background: transparent;
+      color: #9aa0ad;
+      border: 1px solid #2b3142;
+    }
+    .passer:hover { border-color: #9aa0ad; color: #e8e9ee; }
+
+    #message {
+      min-height: 1.5em;
+      margin: 16px 0 0;
+    }
+    .rate   { color: #ff5a5f; }
+    .bravo  { color: #c8f56a; }
