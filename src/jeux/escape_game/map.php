@@ -23,7 +23,7 @@ if (!init()){
     ?>
     
     <!-- Autre css -->
-    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./assets/styles.css">
     <link rel="stylesheet" href="./assets/map.css">
     <script src="./function/lib.js"></script>
     <script>

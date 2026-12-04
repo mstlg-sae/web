@@ -16,7 +16,7 @@ include("./function/lib_escape.php");
     ?>
     
     <!-- Autre css -->
-    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./assets/styles.css">
     <link rel="stylesheet" href="./assets/map.css">
 </head>
 <body>
