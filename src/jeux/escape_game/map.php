@@ -1,7 +1,8 @@
 <?php
-include("./function/lib_escape.php");
 # override root
 $root_folder = "./../../";
+include("./function/lib_escape.php");
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -33,6 +34,7 @@ $root_folder = "./../../";
             <nav>
                 <a href="./../../index.php">Accueil</a>
                 <a href="./../index.php" class="actif">Jeux</a>
+                <a href="./../compte/profil.php" class="actif">Mon Profil</a>
             </nav>
         </div>
     </header>
