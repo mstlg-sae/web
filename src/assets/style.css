@@ -727,4 +727,14 @@ footer .page::before, .site-footer .file::before { width: 6px; height: 6px; marg
   footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur { justify-content: center; text-align: center; }
 }
 
+.chrono-global {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 20px 0;
+}
+
+.chrono-global.urgent {
+    color: #ff5a5f;
+}
 
