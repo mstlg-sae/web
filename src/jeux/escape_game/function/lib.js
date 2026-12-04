@@ -10,17 +10,33 @@ function afficher(texte, classe) {
   message.className = classe;
 }
 
-function valider(batiment,reponse) {
+function valider(batiment) {
 
   //TODO FInir le code proprement
-  if (batiment==4){
-  // La bonne réponse est 1,20 €
-    if (lire("rep1") == 1.2) {
-      afficher("Bravo !", "bravo");
-      terminer("ok");
-    } else {
-      afficher("Raté, essaie encore.", "rate");
+  let reponse = Number(lire("rep1"));
+  let etat = false;
+  if (batiment==1){
+
+  } else if (batiment=2) {
+
+  } else if (batiment=3) {
+
+  } else if (batiment=4) {
+    etat = (reponse==1.2);
+  } else if (batiment=5) {
+
+  } else if (batiment=6) {
+
+  } else if (batiment=7) {
+
+  } else if (batiment=8) {
+
   }
+  if (etat){
+    afficher("Bravo !", "bravo");
+    terminer("ok");
+  } else {
+    afficher("Raté, essaie encore.", "rate");
   }
   
 }
@@ -33,7 +49,7 @@ function passer() {
 function terminer(batiment,resultat) {
   
   // On retient le résultat : la carte le relira pour savoir où en est le joueur
-  localStorage.setItem("escape_BAT4", resultat);
+  localStorage.setItem("escape_BAT"+batiment, resultat);
   // On prévient la carte (la page qui contient l'iframe)
   window.parent.postMessage("enigme-finie", "*");
 
