@@ -45,6 +45,17 @@ include("./function/lib_escape.php");
             <li class="note_info_hightlight">Le temps restant en milliseconds sera ton SCORE finale.</li>
         </ul>
         <a href="./map.php">Commencer l'aventure</a>
+        <div class="error">
+            <?php
+            if(isset($_GET["error"])){
+                if($_GET['error']==="error_init"){
+                    echo "Un erreur pour l'initialisation s'est produit";
+                }
+            }
+
+            ?>
+        </div>
+
     </div>
     </main>
 

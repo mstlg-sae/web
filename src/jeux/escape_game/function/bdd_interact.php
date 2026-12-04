@@ -67,7 +67,7 @@ function init_game(): bool
 {
     global $table_escape_game, $login;
 
-    $connect = connecter(DB_HOST, DB_USER, DB_PASS);
+    $connect = connecter(DB_HOST, DB_USER, DB_PASS); # defini dans php.lib
     if (!$connect) {
         return false;
     }

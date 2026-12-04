@@ -97,3 +97,15 @@ body {
     }
     .rate   { color: #ff5a5f; }
     .bravo  { color: #c8f56a; }
+    .note_info{
+      text-decoration: underline;
+      color: white;
+    }
+    .note_info_highlight{
+      color: #ff5a5f;
+      font-weight: bold;
+    }
+    .error{
+      color: #ff5a5f;
+      
+    }

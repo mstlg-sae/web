@@ -2,6 +2,13 @@
 # override root
 $root_folder = "./../../";
 include("./function/lib_escape.php");
+include("./function/bdd_interact.php");
+
+# check init
+if (!init()){
+    header("Location: index.php?error=error_init");
+    exit;
+}
 
 ?>
 <!DOCTYPE html>
