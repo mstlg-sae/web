@@ -18,11 +18,6 @@ include("./function/lib_escape.php");
     <!-- Autre css -->
     <link rel="stylesheet" href="./assets/style.css">
     <link rel="stylesheet" href="./assets/map.css">
-    <script src="./function/lib.js"></script>
-    <script>
-        window.onload = area_listen;
-    </script>
-
 </head>
 <body>
     <header>
@@ -42,8 +37,14 @@ include("./function/lib_escape.php");
     <div class="conteneur">
         <h1>Escape Game</h1>
         <p>Tu a été charger de trouver le trésor de l'iut et pour l'obtenir, <br>tu devra résoudre les égnimes de chaque batiment de celui-ci, <br>Bonne chance</p>
-        <P class="note_info">Information supplémentaire : Tu a 30s pour résoudre chaque égnime alors sois rapide<br>-> Le temps est compté en global, c'est à dire qu'il y un timer commun de 4min aux 8 énigmes (8*30s) </P>
-        <p class="note_info_hightlight">Le temps restant en milliseconds sera ton SCORE finale.</p>
+        
+        <ul class="note_info">Information supplémentaire :
+            <li>Tu a 30s pour résoudre chaque égnime alors sois rapide</li>
+            <li>Le temps est compté en global, c'est à dire qu'il y un timer commun de 4min aux 8 énigmes (8*30s)</li>
+            <li>Le temps est arrêté entre les énigmes si tu a besoin d'une pause</li>
+            <li class="note_info_hightlight">Le temps restant en milliseconds sera ton SCORE finale.</li>
+        </ul>
+        <a href="./map.php">Commencer l'aventure</a>
     </div>
     </main>
 
