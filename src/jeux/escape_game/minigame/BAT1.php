@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="1">
     <p class="numero">Bâtiment 1</p>
     <h1>Calcul mentale</h1>
     <p class="question">Combien fait 3(5+2)-4 </p>

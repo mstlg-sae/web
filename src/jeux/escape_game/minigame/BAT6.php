@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="6">
     <p class="numero">Bâtiment 6</p>
     <h1>L'amphithéâtre</h1>
     <p class="question">La première rangée possède 10 places, puis chaque rangée suivante en possède 2 de plus. Combien de places dans la 10e rangée ?</p>

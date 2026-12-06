@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="4">
     <p class="numero">Bâtiment 4</p>
     <h1>La réduction étudiante</h1>
     <p class="question">Un café coûte 1,50 € au BDE. Les adhérents ont 20 % de réduction. Combien paie un adhérent ?</p>

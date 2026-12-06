@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="5">
     <p class="numero">Bâtiment 5</p>
     <h1>La suite logique</h1>
     <p class="question">Quel est le prochain nombre ? 2, 3, 5, 7, 11, ?</p>

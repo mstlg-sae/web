@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="7">
     <p class="numero">Bâtiment 7</p>
     <h1>Le défi informatique</h1>
     <p class="question">Convertis le nombre binaire 1010 en nombre décimal.</p>

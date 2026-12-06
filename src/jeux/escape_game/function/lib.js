@@ -1,3 +1,10 @@
+// ─── Constantes ─────────────────────────────
+const DUREE_GLOBALE    = 240;   // 4 minutes
+const LIMITE_PAR_ENIGME = 30;   // 30 s par énigme (avertissement rouge)
+const NB_ENIGMES       = 8;
+const CLE_CONSOMME     = "escape_game_temps_consomme";
+const CLE_DEBUT        = "escape_game_debut";
+
 function lire(id) {
   const texte = document.getElementById(id).value.replace("€", "").trim();
   return Number(texte.replace(",", "."));
@@ -65,7 +72,7 @@ function dessiner(zone) {
 }
 
 function area_listen() {
-  // ─── 1. Survol des zones ──────────────────────────
+  // ─── 1. Survol des zones ─────────────────
   const contour = document.getElementById("contour");
   if (contour) {
     for (const zone of document.querySelectorAll("area")) {
@@ -76,46 +83,82 @@ function area_listen() {
     }
   }
 
-  // ─── 2. Chronomètre global de 4 minutes ───────────
-  const DUREE = 240;
-  const CLE_TIMER = "escape_game_fin";
+  // ─── 2. Chronomètre global ───────────────
   const parametres = new URLSearchParams(window.location.search);
   const affichage = document.getElementById("temps-global");
-  const chrono = document.querySelector(".chrono-global");
+  const chrono    = document.querySelector(".chrono-global");
 
+  // Chrono actif uniquement quand une énigme est ouverte
   if (!parametres.has("minigame") || !affichage) return;
 
-  // On relit en Number, on régénère si absent OU expiré
-  let dateFin = Number(localStorage.getItem(CLE_TIMER));
-  if (!dateFin || dateFin <= Date.now()) {
-    dateFin = Date.now() + DUREE * 1000;
-    localStorage.setItem(CLE_TIMER, dateFin);
+  let tempsConsomme = Number(localStorage.getItem(CLE_CONSOMME)) || 0;
+  let debut         = Number(localStorage.getItem(CLE_DEBUT))    || 0;
+
+  // Si pas de début valide (première énigme, ou état resté d'un crash),
+  // on repart de maintenant
+  if (debut === 0 || Date.now() - debut > 5000) {
+    debut = Date.now();
+    localStorage.setItem(CLE_DEBUT, debut);
   }
 
   let intervalle = null;
-  let termine = false;
+  let termine    = false;
 
+  // ─── Pause : on capitalise le temps de l'énigme courante ───
+  const pauseTimer = () => {
+    if (intervalle === null) return;
+    clearInterval(intervalle);
+    intervalle = null;
+    tempsConsomme += (Date.now() - debut) / 1000;
+    localStorage.setItem(CLE_CONSOMME, tempsConsomme);
+    localStorage.removeItem(CLE_DEBUT);
+  };
+
+  // ─── Tick : mise à jour de l'affichage ───
   const actualiserTimer = () => {
-    const temps = Math.max(0, Math.ceil((dateFin - Date.now()) / 1000));
-    const minutes = Math.floor(temps / 60);
-    const secondes = temps % 60;
+    const ecouleCourant = (Date.now() - debut) / 1000;
+    const restant       = DUREE_GLOBALE - tempsConsomme - ecouleCourant;
+    const temps         = Math.max(0, Math.ceil(restant));
+    const minutes       = Math.floor(temps / 60);
+    const secondes      = temps % 60;
 
     affichage.textContent =
       String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
 
-    if (temps <= 30) {
+    // Rouge : 30s écoulés sur l'énigme courante OU moins de 30s restantes
+    if (ecouleCourant >= LIMITE_PAR_ENIGME || restant <= LIMITE_PAR_ENIGME) {
       chrono.classList.add("urgent");
     }
 
-    if (temps <= 0 && !termine) {
+    // Temps écoulé : on passe toutes les énigmes non résolues
+    if (restant <= 0 && !termine) {
       termine = true;
-      if (intervalle !== null) clearInterval(intervalle);
-      localStorage.removeItem(CLE_TIMER);
-      alert("Temps écoulé ! Vous avez perdu.");
+      if (intervalle !== null) {
+        clearInterval(intervalle);
+        intervalle = null;
+      }
+      for (let i = 1; i <= NB_ENIGMES; i++) {
+        if (!localStorage.getItem("escape_BAT" + i)) {
+          localStorage.setItem("escape_BAT" + i, "skip");
+        }
+      }
+      localStorage.removeItem(CLE_CONSOMME);
+      localStorage.removeItem(CLE_DEBUT);
+      alert("Temps écoulé ! Toutes les énigmes non résolues sont passées.");
       window.location.href = "map.php";
     }
   };
 
-  actualiserTimer();
+  // Lancement
   intervalle = setInterval(actualiserTimer, 1000);
+  actualiserTimer();
+
+  // ─── Pause sur message (valider / passer depuis l'iframe) ───
+  window.addEventListener("message", (e) => {
+    if (e.data === "enigme-finie") pauseTimer();
+  });
+
+  // ─── Pause sur fermeture / navigation ───
+  window.addEventListener("beforeunload", pauseTimer);
+  window.addEventListener("pagehide", pauseTimer);
 }

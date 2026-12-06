@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="2">
     <p class="numero">Bâtiment 2</p>
     <h1>Le digicode </h1>
     <p class="question">Le code est calculé ainsi : (2 puissance 3 fois 25). Quel est le code ?</p>

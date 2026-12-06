@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="3">
     <p class="numero">Bâtiment 3</p>
     <h1>L'imprimante</h1>
     <p class="question">Elle démarre en 5 secondes puis imprime 3 pages/seconde. Combien de pages imprime-t-elle en 25 secondes au total ? </p>
