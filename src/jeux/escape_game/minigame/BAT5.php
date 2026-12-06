@@ -23,8 +23,8 @@ include("./../function/lib_escape.php");
     </div>
 
     <div class="boutons">
-      <button class="valider" onclick="valider()">Valider</button>
-      <button class="passer" onclick="passer()">Passer</button>
+      <button class="valider" onclick="valider('5')">Valider</button>
+      <button class="passer" onclick="passer('5')">Passer</button>
     </div>
 
     <p id="message"></p>

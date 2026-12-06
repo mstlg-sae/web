@@ -16,34 +16,35 @@ function valider(batiment) {
   let reponse = Number(lire("rep1"));
   let etat = false;
   if (batiment==1){
-
+    etat = (reponse==17);
   } else if (batiment=2) {
-
+    etat = (reponse==200);
   } else if (batiment=3) {
-
+    etat = (reponse==60);
   } else if (batiment=4) {
     etat = (reponse==1.2);
   } else if (batiment=5) {
-
+    etat = (reponse==13);
   } else if (batiment=6) {
-
+    etat = (reponse==28);
   } else if (batiment=7) {
-
+    etat = (reponse==10);
   } else if (batiment=8) {
-
+    let reponse2 = Number(lire("rep2"));
+    etat = ((reponse == 4 && reponse2 == -3) || (reponse == -3 && reponse2 == 4));
   }
   if (etat){
     afficher("Bravo !", "bravo");
-    terminer("ok");
+    terminer(batiment,"ok");
   } else {
     afficher("Raté, essaie encore.", "rate");
   }
   
 }
 
-function passer() {
+function passer(batiment) {
   afficher("Énigme passée.", "");
-  terminer("skip");
+  terminer(batiment,"skip");
 }
 
 function terminer(batiment,resultat) {
