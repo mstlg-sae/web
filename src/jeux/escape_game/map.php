@@ -1,3 +1,16 @@
+<?php
+# override root
+$root_folder = "./../../";
+include("./function/lib_escape.php");
+include("./function/bdd_interact.php");
+
+# check init
+if (!init()){
+    header("Location: index.php?error=error_init");
+    exit;
+}
+
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -6,51 +19,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escape Game · BIT//ARCADE</title>
     <!-- Le style commun du site BIT//ARCADE -->
-    <link rel="stylesheet" href="./../../assets/style.css">
-    <style>
-        /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
-        .carte img { display: block; max-width: none; }
-
-        .jeu { text-align: center; padding-block: 32px 48px; }
-        .jeu h1 { font-size: 32px; margin: 0 0 8px; }
-        .consigne { color: var(--muted); margin-bottom: 24px; }
-
-        .carte { width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto;
-                 padding: 12px; background: #fff; border: 4px solid var(--accent); }
-
-        .defi { margin-top: 32px; }
-        .defi h2 { color: var(--accent); }
-        .iframe_minigame { width: 100%; max-width: 560px; height: 440px; border: 0; }
-
-        /* Chronomètre global */
-        .chrono-global {
-            margin: 20px auto 30px;
-            padding: 15px;
-            width: 220px;
-            text-align: center;
-            background: #1a1c24;
-            border: 2px solid var(--accent);
-            border-radius: 12px;
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        #temps-global {
-            font-size: 32px;
-            margin-top: 5px;
-        }
-
-        .chrono-global.urgent {
-            color: #ff5a5f;
-            border-color: #ff5a5f;
-        }
-
-        /* Le calque ne bloque pas la souris : les zones restent cliquables */
-        .plan { position: relative; width: 873px; }
-        #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
-        #contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
-    </style>
+    <?php
+    echo '<link rel="stylesheet" href="'.$root_folder.'assets/style.css">';
+    ?>
+    
+    <!-- Autre css -->
+    <link rel="stylesheet" href="./assets/styles.css">
+    <link rel="stylesheet" href="./assets/map.css">
+    <script src="./function/lib.js"></script>
+    <script>
+        window.onload = area_listen;
+    </script>
 </head>
 <body>
     <header>
@@ -62,6 +41,7 @@
             <nav>
                 <a href="./../../index.php">Accueil</a>
                 <a href="./../index.php" class="actif">Jeux</a>
+                <a href="./../compte/profil.php" class="actif">Mon Profil</a>
             </nav>
         </div>
     </header>
@@ -107,70 +87,8 @@
         echo "</div>";
     }
     // injection bouton sucess
-    ?>
-    </div>
-    </main>
-    <script>
-        const contour = document.getElementById("contour");
-
-        // Dessine la forme d'une zone <area> à partir de ses coordonnées
-        function dessiner(zone) {
-            const c = zone.coords.split(",");
-            if (zone.shape === "circle") {
-                contour.innerHTML = `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`;
-            } else if (zone.shape === "rect") {
-                contour.innerHTML = `<rect x="${c[0]}" y="${c[1]}" width="${c[2] - c[0]}" height="${c[3] - c[1]}"/>`;
-            } else {
-                contour.innerHTML = `<polygon points="${zone.coords}"/>`;
-            }
-        }
-
-        for (const zone of document.querySelectorAll("area")) {
-            zone.addEventListener("mouseover", () => dessiner(zone));
-            zone.addEventListener("mouseout", () => contour.innerHTML = "");
-            // Même effet quand on se déplace au clavier avec Tab
-            zone.addEventListener("focus", () => dessiner(zone));
-            zone.addEventListener("blur", () => contour.innerHTML = "");
-        }
-
-        // Chronomètre global de 4 minutes
-        const DUREE = 240;
-        const CLE_TIMER = "escape_game_fin";
-        const parametres = new URLSearchParams(window.location.search);
-        const affichage = document.getElementById("temps-global");
-        const chrono = document.querySelector(".chrono-global");
-
-        if (parametres.has("minigame") && affichage) {
-            let dateFin = localStorage.getItem(CLE_TIMER);
-
-            if (!dateFin) {
-                dateFin = Date.now() + DUREE * 1000;
-                localStorage.setItem(CLE_TIMER, dateFin);
-            }
-
-            function actualiserTimer() {
-                const temps = Math.max(0, Math.ceil((Number(dateFin) - Date.now()) / 1000));
-                const minutes = Math.floor(temps / 60);
-                const secondes = temps % 60;
-
-                affichage.textContent = String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
-
-                if (temps <= 30) {
-                    chrono.classList.add("urgent");
-                }
-
-                if (temps <= 0) {
-                    clearInterval(intervalle);
-                    localStorage.removeItem(CLE_TIMER);
-                    alert("Temps écoulé ! Vous avez perdu.");
-                    window.location.href = "map.php";
-                }
-            }
-
-            actualiserTimer();
-            const intervalle = setInterval(actualiserTimer, 1000);
-        }
-    </script>
+    // TODO
+    ?>  
     <footer>
         <div class="conteneur">
             <span>BIT//ARCADE</span>
@@ -178,5 +96,4 @@
         </div>
     </footer>
 </body>
-
 </html>
