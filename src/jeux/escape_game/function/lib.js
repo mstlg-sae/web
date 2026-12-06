@@ -82,7 +82,7 @@ function area_listen() {
       zone.addEventListener("blur", () => contour.innerHTML = "");
     }
   }
-
+  remplirTableau();
   // ─── 2. Chronomètre global ───────────────
   const parametres = new URLSearchParams(window.location.search);
   const affichage = document.getElementById("temps-global");
@@ -161,4 +161,33 @@ function area_listen() {
   // ─── Pause sur fermeture / navigation ───
   window.addEventListener("beforeunload", pauseTimer);
   window.addEventListener("pagehide", pauseTimer);
+}
+// ─── Tableau de statut des énigmes ───
+const NOMS_ENIGMES = {
+    1: "Garros",
+    2: "Boucher",
+    3: "Bastie",
+    4: "ST EXUPERY",
+    5: "MERMOZ",
+    6: "BLERIOT",
+    7: "Ancien loge du gardien",
+    8: "Batiment modulaire (BDE)"
+};
+
+function remplirTableau() {
+    const tbody = document.querySelector("#tableau-enigmes tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    for (let i = 1; i <= NB_ENIGMES; i++) {
+        const etat = localStorage.getItem("escape_BAT" + i);
+        const symbole = (etat === "ok") ? "✅" : "❌";
+        const tr = document.createElement("tr");
+        const td1 = document.createElement("td");
+        td1.textContent = `Énigme du bâtiment ${i} : ${NOMS_ENIGMES[i]}`;
+        const td2 = document.createElement("td");
+        td2.textContent = symbole;
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+    }
 }
