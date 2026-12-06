@@ -18,7 +18,7 @@ function valider(batiment) {
   let etat = false;
   if (batiment==1){
     etat = (reponse==17);
-  } else if (batiment=2) {
+  } else if (batiment==2) {
     etat = (reponse==200);
   } else if (batiment=3) {
     etat = (reponse==60);
@@ -71,50 +71,51 @@ function dessiner(zone) {
     }
 }
 function area_listen(){
+    // ─── 1. Survol des zones ──────────────────────────
     const contour = document.getElementById("contour");
-    for (const zone of document.querySelectorAll("area")) {
-        zone.addEventListener("mouseover", () => dessiner(zone));
-        zone.addEventListener("mouseout", () => contour.innerHTML = "");
-        // Même effet quand on se déplace au clavier avec Tab
-        zone.addEventListener("focus", () => dessiner(zone));
-        zone.addEventListener("blur", () => contour.innerHTML = "");
-    }
-  // Chronomètre global de 4 minutes
-        const DUREE = 240;
-        const CLE_TIMER = "escape_game_fin";
-        const parametres = new URLSearchParams(window.location.search);
-        const affichage = document.getElementById("temps-global");
-        const chrono = document.querySelector(".chrono-global");
-
-        if (parametres.has("minigame") && affichage) {
-            let dateFin = localStorage.getItem(CLE_TIMER);
-
-            if (!dateFin) {
-                dateFin = Date.now() + DUREE * 1000;
-                localStorage.setItem(CLE_TIMER, dateFin);
-            }
-
-
-            actualiserTimer();
-            const intervalle = setInterval(actualiserTimer, 1000);
+    if (contour) {
+        for (const zone of document.querySelectorAll("area")) {
+            zone.addEventListener("mouseover", () => dessiner(zone));
+            zone.addEventListener("mouseout", () => contour.innerHTML = "");
+            zone.addEventListener("focus", () => dessiner(zone));
+            zone.addEventListener("blur", () => contour.innerHTML = "");
         }
-}
-
-function actualiserTimer() {
-    const temps = Math.max(0, Math.ceil((Number(dateFin) - Date.now()) / 1000));
-    const minutes = Math.floor(temps / 60);
-    const secondes = temps % 60;
-
-    affichage.textContent = String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
-
-    if (temps <= 30) {
-        chrono.classList.add("urgent");
     }
 
-    if (temps <= 0) {
-        clearInterval(intervalle);
-        localStorage.removeItem(CLE_TIMER);
-        alert("Temps écoulé ! Vous avez perdu.");
-        window.location.href = "map.php";
+    // ─── 2. Chronomètre global de 4 minutes ───────────
+    const DUREE = 240;
+    const CLE_TIMER = "escape_game_fin";
+    const parametres = new URLSearchParams(window.location.search);
+    const affichage = document.getElementById("temps-global");
+    const chrono = document.querySelector(".chrono-global");
+
+    if (!parametres.has("minigame") || !affichage) return;
+
+    let dateFin = localStorage.getItem(CLE_TIMER);
+    if (!dateFin) {
+        dateFin = Date.now() + DUREE * 1000;
+        localStorage.setItem(CLE_TIMER, dateFin);
     }
+
+    const actualiserTimer = () => {
+        const temps = Math.max(0, Math.ceil((Number(dateFin) - Date.now()) / 1000));
+        const minutes = Math.floor(temps / 60);
+        const secondes = temps % 60;
+
+        affichage.textContent = String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
+
+        if (temps <= 30) {
+            chrono.classList.add("urgent");
+        }
+
+        if (temps <= 0) {
+            clearInterval(intervalle);
+            localStorage.removeItem(CLE_TIMER);
+            alert("Temps écoulé ! Vous avez perdu.");
+            window.location.href = "map.php";
+        }
+    };
+
+    actualiserTimer();
+    const intervalle = setInterval(actualiserTimer, 1000);
 }
