@@ -137,4 +137,6 @@ iframe{
         display: flex;
         flex-direction: row;
         align-items: center;
+        font-family: --mono;
+        color: whitesmoke;
 }
