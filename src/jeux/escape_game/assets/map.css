@@ -82,30 +82,35 @@
 .status tr:last-child td {
     border-bottom: none;
 }
-.information{
+.information {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    flex-wrap: nowrap;              /* ← jamais en dessous */
-    justify-content: center;
-    gap: 24px;
-    padding-left: 5px;
-    padding-right: 5px;
-    overflow-x: auto;               /* ← scroll si trop étroit */
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+    /* On enlève le overflow-x: auto pour éviter le scroll global de la zone */
 }
 .carte {
-    flex-shrink: 0;                 /* ← jamais compressée */
-    max-width: none;                /* ← retire la contrainte */
+    flex-shrink: 0;    /* La carte ne se compresse JAMAIS */
     width: fit-content;
-    margin: 0;
     padding: 12px;
     background: #fff;
     border: 4px solid var(--accent);
-    overflow-x: auto;
 }
+
 .status {
-    flex-shrink: 0;                 /* ← jamais compressé */
-    width: 600px;
-    max-width: 600px;
+    flex: 1;           /* Le tableau prend tout l'espace restant à droite */
+    min-width: 250px;  /* Empêche le tableau de devenir trop petit */
+    max-width: 600px;  /* Limite sa largeur max sur les très grands écrans */
     margin: 0;
+}
+.status th,
+.status td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #2b3142;
+    white-space: normal; /* Autorise le retour à la ligne */
+    word-break: break-word; /* Coupe les mots trop longs si besoin */
 }
