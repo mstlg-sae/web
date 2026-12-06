@@ -93,9 +93,11 @@ if (!init()){
         $minigame = intval(htmlspecialchars($_GET["minigame"]));
         echo "<div class='defi' id='minigame'>";
         echo "<h2>Défi n°" .$minigame. "</h2>";
+        echo "<div classe='inner_minigame'>";
         // Ajoutez ici le contenu de votre minigame
         echo "<iframe src='./minigame/BAT".$minigame.".php' title='Enigme numéro ".$minigame."' class='iframe_minigame'></iframe>";
         echo "<div class='chrono-global'><p>TEMPS RESTANT</p><div id='temps-global'>04:00</div></div>";
+        echo "</div>";
         echo "</div>";
     }
     // injection bouton sucess

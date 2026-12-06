@@ -16,7 +16,9 @@
         display: flex;
         align-items: center;
         color: whitesmoke;
+        flex-direction: column;
 }
+
 .defi h2 { color: var(--accent); }
 .iframe_minigame { 
         width: 100%; 
@@ -130,4 +132,9 @@ iframe{
     border-bottom: 1px solid #2b3142;
     white-space: normal; /* Autorise le retour à la ligne */
     word-break: break-word; /* Coupe les mots trop longs si besoin */
+}
+.inner_minigame{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
 }
