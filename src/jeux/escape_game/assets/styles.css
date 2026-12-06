@@ -101,6 +101,6 @@ button {
   
 }
 h2,h1,p{
-        font-family: --mono;
+        font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
         color: whitesmoke;
 }
