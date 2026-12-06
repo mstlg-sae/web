@@ -33,7 +33,7 @@ if (!init()){
 </head>
 <body>
     <header>
-        <div class="conteneur">
+        <div>
             <a class="logo" href="./../../index.php">
                 <img src="./../../assets/logo.png" alt="Logo BIT//ARCADE">
                 <span>BIT//ARCADE</span>
@@ -86,7 +86,7 @@ if (!init()){
         </thead>
         <tbody></tbody>
     </table>
-</div>
+    </div>
     </div>
     <?php
     // Récupération de la minigame depuis les paramètres de l'URL
