@@ -33,7 +33,7 @@ if (!init()){
 </head>
 <body>
     <header>
-        <div>
+        <div class="conteneur">
             <a class="logo" href="./../../index.php">
                 <img src="./../../assets/logo.png" alt="Logo BIT//ARCADE">
                 <span>BIT//ARCADE</span>
@@ -46,11 +46,10 @@ if (!init()){
         </div>
     </header>
     <main class="jeu">
-    <div class="conteneur">
-    <h1>Escape Game</h1>
-    <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
-    <div class="information">
-    <div class="carte">
+        <h1>Escape Game</h1>
+        <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
+        <div class="information">
+        <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,286,253" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
             <!--bat 2-->
@@ -75,19 +74,19 @@ if (!init()){
             <!-- Calque où l'on dessine le contour du bâtiment survolé -->
             <svg id="contour" width="873" height="553"></svg>
         </div>
-    </div>
-    <div class="status">
-    <table id="tableau-enigmes">
-        <thead>
-            <tr>
+        </div>
+        <div class="status">
+            <table id="tableau-enigmes">
+                <thead>
+                <tr>
                 <th>Nom de l'énigme</th>
                 <th>Fini</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-    </div>
-    </div>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
     <?php
     // Récupération de la minigame depuis les paramètres de l'URL
     if (isset($_GET['minigame'])) {
