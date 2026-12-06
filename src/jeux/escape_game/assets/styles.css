@@ -100,3 +100,7 @@ button {
   color: #ff5a5f;
   
 }
+h2,h1,p{
+        font-family: --mono;
+        color: whitesmoke;
+}
