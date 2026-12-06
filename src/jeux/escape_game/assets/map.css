@@ -13,7 +13,7 @@
 .iframe_minigame { width: 100%; max-width: 560px; height: 440px; border: 0; }
 
 /* Le calque ne bloque pas la souris : les zones restent cliquables */
-.plan { position: relative; width: 873px; }
+.plan { position: relative; width: max-content; }
 #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
 #contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
 /* Chronomètre global */
