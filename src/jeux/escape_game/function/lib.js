@@ -5,13 +5,14 @@ function lire(id) {
 
 // Affiche un message avec une couleur (classe CSS "rate" ou "bravo")
 function afficher(texte, classe) {
+  console.log("Afficher : "+texte+"| classe : "+classe)
   const message = document.getElementById("message");
   message.textContent = texte;
   message.className = classe;
 }
 
 function valider(batiment) {
-
+  console.log("Valider : bat"+batiment );
   //TODO FInir le code proprement
   let reponse = Number(lire("rep1"));
   let etat = false;
@@ -33,6 +34,7 @@ function valider(batiment) {
     let reponse2 = Number(lire("rep2"));
     etat = ((reponse == 4 && reponse2 == -3) || (reponse == -3 && reponse2 == 4));
   }
+  console.log("etat : " +etat);
   if (etat){
     afficher("Bravo !", "bravo");
     terminer(batiment,"ok");
@@ -43,7 +45,7 @@ function valider(batiment) {
 }
 
 function passer(batiment) {
-  afficher("Énigme passée.", "");
+  afficher("Énigme passée.", "rate");
   terminer(batiment,"skip");
 }
 

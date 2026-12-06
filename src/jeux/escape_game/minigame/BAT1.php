@@ -29,10 +29,5 @@ include("./../function/lib_escape.php");
 
     <p id="message"></p>
   </div>
-
-<script>
-// Transforme ce que le joueur tape en nombre ("1,20 €" -> 1.2)
-
-</script>
 </body>
 </html>
