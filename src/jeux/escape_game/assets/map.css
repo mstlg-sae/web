@@ -83,12 +83,5 @@
     border-bottom: none;
 }
 .information{
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    flex-wrap: wrap;              /* ← la clé : autorise le retour à la ligne */
-    justify-content: center;      /* ← centre les items horizontalement */
-    gap: 24px;                    /* ← espace entre carte et tableau */
-    padding-left: 5px;
-    padding-right: 5px;
+        display: flex;
 }
