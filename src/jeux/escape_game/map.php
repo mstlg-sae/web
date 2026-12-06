@@ -46,10 +46,10 @@ if (!init()){
         </div>
     </header>
     <main class="jeu">
-    <div class="conteneur">
-    <h1>Escape Game</h1>
-    <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
-    <div class="carte">
+        <h1>Escape Game</h1>
+        <p class="consigne">Clique sur un bâtiment du plan pour lancer son énigme.</p>
+        <div class="information">
+        <div class="carte">
         <map name="primary">
             <area shape="rect" coords="244,94,286,253" href="?minigame=1#minigame" alt="Aller à l'énigme du batiment 1 : Garros">
             <!--bat 2-->
@@ -74,16 +74,30 @@ if (!init()){
             <!-- Calque où l'on dessine le contour du bâtiment survolé -->
             <svg id="contour" width="873" height="553"></svg>
         </div>
-    </div>
+        </div>
+        <div class="status">
+            <table id="tableau-enigmes">
+                <thead>
+                <tr>
+                <th>Nom de l'énigme</th>
+                <th>Fini</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
     <?php
     // Récupération de la minigame depuis les paramètres de l'URL
     if (isset($_GET['minigame'])) {
         $minigame = intval(htmlspecialchars($_GET["minigame"]));
         echo "<div class='defi' id='minigame'>";
         echo "<h2>Défi n°" .$minigame. "</h2>";
+        echo "<div class='inner_minigame'>";
         // Ajoutez ici le contenu de votre minigame
         echo "<iframe src='./minigame/BAT".$minigame.".php' title='Enigme numéro ".$minigame."' class='iframe_minigame'></iframe>";
         echo "<div class='chrono-global'><p>TEMPS RESTANT</p><div id='temps-global'>04:00</div></div>";
+        echo "</div>";
         echo "</div>";
     }
     // injection bouton sucess

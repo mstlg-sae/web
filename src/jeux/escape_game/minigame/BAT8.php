@@ -13,7 +13,7 @@ include("./../function/lib_escape.php");
 </head>
 <body>
 
-  <div class="enigme">
+  <div class="enigme" id="8">
     <p class="numero">Bâtiment 8</p>
     <h1>L'équation mystère</h1>
     <p class="question">x² − x = 12. Trouve les deux solutions.</p>
