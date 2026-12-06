@@ -82,3 +82,6 @@
 .status tr:last-child td {
     border-bottom: none;
 }
+.information{
+        display: flex;
+}
