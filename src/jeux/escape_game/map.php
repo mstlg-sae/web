@@ -30,36 +30,6 @@ if (!init()){
     <script>
         window.onload = area_listen;
     </script>
-
-        /* Chronomètre global */
-        .chrono-global {
-            margin: 20px auto 30px;
-            padding: 15px;
-            width: 220px;
-            text-align: center;
-            background: #1a1c24;
-            border: 2px solid var(--accent);
-            border-radius: 12px;
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        #temps-global {
-            font-size: 32px;
-            margin-top: 5px;
-        }
-
-        .chrono-global.urgent {
-            color: #ff5a5f;
-            border-color: #ff5a5f;
-        }
-
-        /* Le calque ne bloque pas la souris : les zones restent cliquables */
-        .plan { position: relative; width: 873px; }
-        #contour { position: absolute; top: 0; left: 0; pointer-events: none; }
-        #contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
-    </style>
 </head>
 <body>
     <header>
@@ -117,56 +87,8 @@ if (!init()){
         echo "</div>";
     }
     // injection bouton sucess
-    ?>
-    </div>
-    </main>
-
-        for (const zone of document.querySelectorAll("area")) {
-            zone.addEventListener("mouseover", () => dessiner(zone));
-            zone.addEventListener("mouseout", () => contour.innerHTML = "");
-            // Même effet quand on se déplace au clavier avec Tab
-            zone.addEventListener("focus", () => dessiner(zone));
-            zone.addEventListener("blur", () => contour.innerHTML = "");
-        }
-
-        // Chronomètre global de 4 minutes
-        const DUREE = 240;
-        const CLE_TIMER = "escape_game_fin";
-        const parametres = new URLSearchParams(window.location.search);
-        const affichage = document.getElementById("temps-global");
-        const chrono = document.querySelector(".chrono-global");
-
-        if (parametres.has("minigame") && affichage) {
-            let dateFin = localStorage.getItem(CLE_TIMER);
-
-            if (!dateFin) {
-                dateFin = Date.now() + DUREE * 1000;
-                localStorage.setItem(CLE_TIMER, dateFin);
-            }
-
-            function actualiserTimer() {
-                const temps = Math.max(0, Math.ceil((Number(dateFin) - Date.now()) / 1000));
-                const minutes = Math.floor(temps / 60);
-                const secondes = temps % 60;
-
-                affichage.textContent = String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
-
-                if (temps <= 30) {
-                    chrono.classList.add("urgent");
-                }
-
-                if (temps <= 0) {
-                    clearInterval(intervalle);
-                    localStorage.removeItem(CLE_TIMER);
-                    alert("Temps écoulé ! Vous avez perdu.");
-                    window.location.href = "map.php";
-                }
-            }
-
-            actualiserTimer();
-            const intervalle = setInterval(actualiserTimer, 1000);
-        }
-    </script>
+    // TODO
+    ?>  
     <footer>
         <div class="conteneur">
             <span>BIT//ARCADE</span>
@@ -174,5 +96,4 @@ if (!init()){
         </div>
     </footer>
 </body>
-
 </html>

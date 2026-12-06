@@ -77,4 +77,42 @@ function area_listen(){
         zone.addEventListener("focus", () => dessiner(zone));
         zone.addEventListener("blur", () => contour.innerHTML = "");
     }
+  // Chronomètre global de 4 minutes
+        const DUREE = 240;
+        const CLE_TIMER = "escape_game_fin";
+        const parametres = new URLSearchParams(window.location.search);
+        const affichage = document.getElementById("temps-global");
+        const chrono = document.querySelector(".chrono-global");
+
+        if (parametres.has("minigame") && affichage) {
+            let dateFin = localStorage.getItem(CLE_TIMER);
+
+            if (!dateFin) {
+                dateFin = Date.now() + DUREE * 1000;
+                localStorage.setItem(CLE_TIMER, dateFin);
+            }
+
+
+            actualiserTimer();
+            const intervalle = setInterval(actualiserTimer, 1000);
+        }
+}
+
+function actualiserTimer() {
+    const temps = Math.max(0, Math.ceil((Number(dateFin) - Date.now()) / 1000));
+    const minutes = Math.floor(temps / 60);
+    const secondes = temps % 60;
+
+    affichage.textContent = String(minutes).padStart(2, "0") + ":" + String(secondes).padStart(2, "0");
+
+    if (temps <= 30) {
+        chrono.classList.add("urgent");
+    }
+
+    if (temps <= 0) {
+        clearInterval(intervalle);
+        localStorage.removeItem(CLE_TIMER);
+        alert("Temps écoulé ! Vous avez perdu.");
+        window.location.href = "map.php";
+    }
 }
