@@ -22,7 +22,7 @@ function demarrerChrono(chrono) {
     affichage.textContent = formaterTemps(restant);
     chrono.classList.toggle("urgent", restant < SEUIL_URGENCE);
 
-    if (restant === 0) {
+    if (restant === 0 && chrono.dataset.actif === "1") {
       // Temps écoulé : on recharge la page, PHP termine alors la partie
       window.location.assign(window.location.href);
     }
