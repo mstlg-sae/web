@@ -86,8 +86,7 @@ is_logged_redirect("./index.php?error=no_session");
   </main>
   <footer>
     <div class="conteneur">
-      <span>BIT//ARCADE</span>
-      <span class="page">compte/reset_mdp.php</span>
+      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
     </div>
   </footer>
 </body>

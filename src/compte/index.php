@@ -86,8 +86,7 @@ profil_page_onlogged("");
   </main>
   <footer>
     <div class="conteneur">
-      <span>BIT//ARCADE</span>
-      <span class="page">compte/index.php</span>
+      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
     </div>
   </footer>
 </body>
