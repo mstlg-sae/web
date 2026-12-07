@@ -49,7 +49,7 @@
           <p class="date">14 janv. 2026</p>
         </div>
         <div class="card score-card">
-          <span class="star" style="color:#4aa3ff" aria-hidden="true">▶</span>
+          <span class="star star-bleu" aria-hidden="true">▶</span>
           <h3 class="name">Snake Circuit</h3>
           <p class="value">8 730</p>
           <p class="date">21 janv. 2026</p>
