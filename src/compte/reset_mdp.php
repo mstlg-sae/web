@@ -43,7 +43,7 @@ is_logged_redirect("./index.php?error=no_session");
           <label for="mdp_new">Nouveau mot de passe</label>
          <input type="password" id="mdp_new" name="mdp_new" required>
         </div>
-        <button class="bouton" type="submit" style="width:100%">Changer de mot de passe</button>
+        <button type="submit" class="bouton pleine-largeur">Changer de mot de passe</button>
       </form>
       <?php
       

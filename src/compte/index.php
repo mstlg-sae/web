@@ -39,7 +39,7 @@ profil_page_onlogged("");
           <label for="mdp">Mot de passe</label>
          <input type="password" id="mdp" name="mdp" required>
         </div>
-        <button class="bouton" type="submit" style="width:100%">Se connecter</button>
+        <button type="submit" class="bouton pleine-largeur">Se connecter</button>
         <p class="bas">Pas de compte ? <a href="inscription.php">Créer un compte</a></p>
       </form>
       <?php

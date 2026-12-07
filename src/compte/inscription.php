@@ -54,7 +54,7 @@ profil_page_onlogged("");
           ?>
           <input type="text" id="secur" name="secur" required>
         </div>
-        <button class="bouton" type="submit" style="width:100%">Créer mon compte →</button>
+        <button type="submit" class="bouton pleine-largeur">Créer mon compte →</button>
         <p class="bas">Déjà un compte ? <a href="index.php">Se connecter</a></p>
       </form>
       <?php
