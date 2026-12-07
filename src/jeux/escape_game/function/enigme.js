@@ -1,6 +1,6 @@
 // Script d'une page d'énigme (affichée dans l'iframe à côté du plan).
 // Quand l'énigme est terminée, on prévient la page parente (le plan)
-// qui ferme la fenêtre et recharge l'affichage.
+// qui se recharge pour mettre à jour la progression.
 
 document.addEventListener("DOMContentLoaded", () => {
   const enigme = document.querySelector(".enigme");
