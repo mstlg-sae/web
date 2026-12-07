@@ -1,14 +1,12 @@
 /* Page d'une énigme (affichée dans l'iframe à côté du plan).
    Les couleurs et les polices viennent de la charte : assets/style.css */
 
-body { align-items: center; }
+/* L'iframe a déjà un cadre : la carte de l'énigme occupe toute la place */
+body { background: var(--panel); }
 
 .enigme {
-  width: min(100% - 32px, 460px);
-  margin: 24px auto;
-  padding: 24px;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  width: 100%;
+  padding: 16px 18px;
 }
 
 /* Ligne du haut : numéro du bâtiment à gauche, chrono à droite */
@@ -27,27 +25,28 @@ body { align-items: center; }
 }
 
 .enigme h1 {
-  font-size: 22px;
-  margin: 14px 0 16px;
+  font-size: 20px;
+  margin: 8px 0 10px;
   letter-spacing: .04em;
 }
 
 .question {
   color: var(--muted);
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 /* Champs de réponse (deux champs pour l'énigme 8) */
 .champs {
   display: flex;
   gap: 10px;
-  margin: 20px 0 16px;
+  margin: 14px 0 12px;
 }
 
 .champs input {
   flex: 1;
   min-width: 0;
-  padding: 12px;
+  padding: 10px 12px;
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--line);
@@ -67,7 +66,7 @@ body { align-items: center; }
 /* Retour après une réponse */
 .message {
   min-height: 1.5em;
-  margin-top: 16px;
+  margin-top: 10px;
 }
 
 .message.rate  { color: var(--red); }
