@@ -1,10 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-include("./../../../function/php_lib.php");
-# verify la session est valide ( joueur connecté)
-is_logged_redirect("./../../../compte/index.php?error=no_session");
+# Session + vérification de la connexion + php_lib.php (déjà fait par lib_escape.php)
+include_once __DIR__ . "/lib_escape.php";
 $table_escape_game = "escape_game";
 $login = $_SESSION["login"];
 // ===============================================================

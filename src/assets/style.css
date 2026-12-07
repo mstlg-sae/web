@@ -212,16 +212,6 @@ h1 {
   margin: 14px 0 40px;
 }
 
-/* Étiquettes / labels */
-.eyebrow,
-.etiquette {
-  color: var(--accent);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
-.etiquette { margin-bottom: 30px; }
 
 .label {
   color: var(--muted);
@@ -254,26 +244,12 @@ h1 {
   padding: 60px 0 100px;
 }
 
-.selection > .conteneur > p {
-  color: var(--muted);
-  font-size: 14px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
 
 /* ---------------------------------------------------------
    06. GRILLES
    --------------------------------------------------------- */
-.grid {
-  display: grid;
-  gap: var(--gap);
-  align-items: start;
-}
 
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
 
-.grid-3,
 .bloc {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -287,53 +263,12 @@ h1 {
    --------------------------------------------------------- */
 
 /* --- Cartes oldstyle --- */
-.card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 12px;
-}
 
-.card h3 {
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  margin-top: 12px;
-}
 
-.card p {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 8px;
-}
 
-.key {
-  background: var(--key);
-  border: 1px solid var(--line);
-  text-align: center;
-  padding: 8px;
-  font-size: 11px;
-  color: var(--text);
-}
 
-.card-link {
-  display: block;
-  position: relative;
-  transition: border-color .15s;
-}
 
-.card-link:hover { border-color: var(--accent); }
 
-.card-link .arrow {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  color: var(--accent);
-}
-
-.card-link .icon {
-  color: var(--blue);
-  font-size: 14px;
-}
 
 /* --- Blocs de jeux style.css --- */
 .blocjeux {
@@ -342,13 +277,6 @@ h1 {
   padding: 25px;
 }
 
-.blocjeu {
-  display: flex;
-  justify-content: space-between;
-  color: var(--accent);
-  font-size: 13px;
-  text-transform: uppercase;
-}
 
 .blocjeux h3 {
   font-size: 16px;
@@ -359,12 +287,6 @@ h1 {
 .blocjeux p {
   color: var(--muted);
   margin-bottom: 14px;
-}
-
-.blocjeux .touches {
-  font-size: 13px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
 }
 
 
@@ -477,7 +399,7 @@ h1 {
 
 
 /* ---------------------------------------------------------
-   10. PROFIL / SCORES
+   10. PROFIL
    --------------------------------------------------------- */
 .player {
   font-family: var(--pixel);
@@ -487,37 +409,9 @@ h1 {
   text-transform: uppercase;
 }
 
-.score-card .star {
-  color: var(--accent);
-  font-size: 14px;
-}
-
-.score-card .value {
-  font-family: var(--pixel);
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--accent);
-  margin-top: 8px;
-  letter-spacing: .06em;
-}
-
-.score-card .date {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 10px;
-}
-
-.score-card .name { margin-top: 10px; }
 
 
-/* ---------------------------------------------------------
-   11. PIED DE PAGE
-   --------------------------------------------------------- */
-.site-footer {
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
+
 
 .site-footer .container {
   display: flex;
@@ -527,14 +421,6 @@ h1 {
   padding-block: 28px;
 }
 
-.site-footer .file::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  margin-right: 8px;
-}
 
 footer { border-top: 2px solid var(--line); }
 
@@ -547,14 +433,6 @@ footer .conteneur {
   font-size: 14px;
 }
 
-footer .page::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  margin-right: 14px;
-}
 
 
 /* ---------------------------------------------------------
@@ -562,9 +440,7 @@ footer .page::before {
    --------------------------------------------------------- */
 @media (max-width: 900px) {
   /* Grilles */
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3,
-  .bloc   { grid-template-columns: 1fr; }
+  .bloc { grid-template-columns: 1fr; }
 
   /* En-tête style.css */
   header .conteneur {
@@ -594,7 +470,6 @@ footer .page::before {
 }
 
 @media (max-width: 520px) {
-  .grid-4 { grid-template-columns: 1fr; }
 
   .nav { gap: 16px; }
 
@@ -674,26 +549,11 @@ main > .conteneur { padding-block: 0; }
 .blocprincipal { padding: clamp(64px, 10vw, 112px) 0; }
 .blocprincipal h1 { margin-bottom: 20px; }
 .blocprincipal h1 + h1 { margin-top: -16px; }
-.blocprincipal p:not(.etiquette):not(.eyebrow) { margin-top: 12px; }
+.blocprincipal p { margin-top: 12px; }
 .selection { padding: 56px 0 80px; }
 
 /* Cartes, formulaires et boutons partagent les mêmes finitions. */
-.card, .blocjeux { min-width: 0; height: 100%; }
-.card { padding: 20px; }
-.blocjeux { padding: 24px; transition: border-color .15s, transform .15s; }
-.blocjeux:hover { border-color: var(--accent); transform: translateY(-2px); }
-.bouton, .btn { min-height: 46px; border-radius: 2px; }
-.formulaire { width: min(100% - 40px, 480px); padding: 56px 0 72px; }
-.formulaire h1 { margin-top: 8px; }
-.champ input { border-width: 1px; border-radius: 2px; }
-.note-player { color: var(--muted); font-size: 11px; margin-top: 8px; }
-
-footer, .site-footer {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-}
+.blocjeux { min-width: 0; height: 100%; }
 footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur {
   min-height: 72px;
   height: auto;
@@ -704,22 +564,19 @@ footer .container, footer .conteneur, .site-footer .container, .site-footer .con
   flex-wrap: wrap;
   padding-block: 20px;
 }
-footer .page::before, .site-footer .file::before { width: 6px; height: 6px; margin-right: 8px; }
 
 @media (max-width: 900px) {
   header .container, header .conteneur, .site-header .container, .site-header .conteneur {
     flex-direction: column; justify-content: center; gap: 12px; padding-block: 18px;
   }
   nav, .nav { justify-content: center; }
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3, .bloc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bloc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .container, .conteneur { width: calc(100% - 32px); }
   nav, .nav { width: 100%; gap: 4px; }
   nav a, .nav a { padding: 8px 9px; font-size: 12px; }
   h1 { font-size: clamp(28px, 9vw, 38px); overflow-wrap: anywhere; }
-  .grid-4, .grid-3, .bloc { grid-template-columns: 1fr; }
   main > .container, main.container, main > .conteneur { padding-block: 36px; }
   .blocprincipal { padding: 56px 0; }
   .selection { padding: 36px 0 52px; }
@@ -727,14 +584,6 @@ footer .page::before, .site-footer .file::before { width: 6px; height: 6px; marg
   footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur { justify-content: center; text-align: center; }
 }
 
-.chrono-global {
-    font-size: 22px;
-    font-weight: bold;
-    color: var(--accent);
-    margin: 20px 0;
-}
-
-.chrono-global.urgent {
-    color: #ff5a5f;
-}
+/* Bouton pleine largeur (formulaires) */
+.pleine-largeur { width: 100%; }
 

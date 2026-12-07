@@ -30,9 +30,7 @@ include("./function/php_lib.php");
   <main>
     <section class="blocprincipal">
       <div class="conteneur">
-        <p class="etiquette">Bienvenue</p>
-        <h1>Parcourt la liste et choissant un<br>Et profite</h1>
-        <p>Viens jouez a nos jeux</p>
+        <h1>Parcours la liste,<br>choisis un jeu<br>et amuse-toi !</h1>
         <a class="bouton" href="./jeux/index.php">Voir les jeux</a>
       </div>
     </section>
@@ -40,7 +38,6 @@ include("./function/php_lib.php");
   <footer>
     <div class="conteneur">
       <span>BIT//ARCADE</span>
-      <span class="page">index.php</span>
     </div>
   </footer>
 </body>

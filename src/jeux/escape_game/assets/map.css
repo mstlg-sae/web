@@ -1,140 +1,132 @@
+/* Page du plan : plan à gauche, progression et énigme à droite */
 
+/* Plus large que le conteneur standard pour loger le plan (873 px) et la colonne */
+.conteneur.large {
+  width: min(1320px, calc(100% - 40px));
+  max-width: 1320px;
+}
+
+main > .conteneur { padding-block: 24px 48px; }
+
+/* Titre plus petit : le plan et l'énigme tiennent à l'écran */
+main h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 20px;
+}
+
+
+/* ---------------------------------------------------------
+   MISE EN PAGE : deux colonnes sur grand écran
+   --------------------------------------------------------- */
+.disposition {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Sous 1240 px, les colonnes s'empilent */
+@media (max-width: 1240px) {
+  .disposition { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------
+   LE PLAN
+   --------------------------------------------------------- */
+.carte {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow-x: auto;   /* le plan garde sa taille : on le fait défiler si l'écran est étroit */
+}
 
 /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
-
-.carte img { display: block; max-width: none; }
-
-.jeu { text-align: center; padding-block: 32px 48px; }
-.jeu h1 { font-size: 32px; margin: 0 0 8px; }
-.consigne { color: var(--muted); margin-bottom: 24px; }
-
-.carte { width: fit-content; max-width: 100%; margin: 0; overflow-x: auto;
-                padding: 12px; background: #fff; border: 4px solid var(--accent); }
-
-.defi { 
-        margin-top: 32px; 
-        display: flex;
-        align-items: center;
-        color: whitesmoke;
-        flex-direction: column;
+.carte img {
+  display: block;
+  max-width: none;
 }
 
-.defi h2 { color: var(--accent); }
-.iframe_minigame { 
-        width: 100%; 
-        max-width: 560px; 
-        height: 440px; 
-        border: 0; 
-}
-iframe{
-        min-width: 500px;
+.plan {
+  position: relative;
+  width: 873px;
 }
 
 /* Le calque ne bloque pas la souris : les zones restent cliquables */
-.plan { position: relative; width: max-content; }
-#contour { position: absolute; top: 0; left: 0; pointer-events: none; }
-#contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
-/* Chronomètre global */
-.chrono-global {
-        margin: 20px auto 30px;
-        padding: 15px;
-        width: 220px;
-        text-align: center;
-        background: #1a1c24;
-        border: 2px solid var(--accent);
-        border-radius: 12px;
-        color: var(--accent);
-        font-size: 14px;
-        font-weight: bold;
+#contour {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
 
-#temps-global {
-        font-size: 32px;
-        margin-top: 5px;
+#contour * {
+  fill: rgba(200, 245, 106, .35);
+  stroke: #5c8a00;
+  stroke-width: 3;
 }
 
-.chrono-global.urgent {
-        color: #ff5a5f;
-        border-color: #ff5a5f;
+/* ---------------------------------------------------------
+   COLONNE DE DROITE
+   --------------------------------------------------------- */
+.colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Le calque ne bloque pas la souris : les zones restent cliquables */
-.plan { position: relative; width: 873px; }
-#contour { position: absolute; top: 0; left: 0; pointer-events: none; }
-#contour * { fill: rgba(200, 245, 106, .35); stroke: #5c8a00; stroke-width: 3; }
-/* Tableau de statut des énigmes */
-.status {
-    margin: 20px auto 30px;
-    max-width: 600px;
+/* Progression : les 8 bâtiments sur deux colonnes */
+.defis {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
 }
 
-.status table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #1a1c24;
-    border: 1px solid #2b3142;
+.defis a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s;
 }
 
-.status th,
-.status td {
-    padding: 10px 14px;
-    text-align: left;
-    border-bottom: 1px solid #2b3142;
+.defis a:hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
 }
 
-.status th {
-    background: #0f1015;
-    color: #c8f56a;
-    font-family: 'Silkscreen', monospace;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
+.defi-etat {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 
-.status td:last-child,
-.status th:last-child {
-    text-align: center;
-    width: 80px;
+.defis a.resolu .defi-etat { color: var(--accent); }
+
+/* Temps restant et nombre de bâtiments terminés */
+.bilan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
-.status tr:last-child td {
-    border-bottom: none;
-}
-.information {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: nowrap;
-    justify-content: space-around;
-    gap: 20px;
-    width: 100%;
-    
-    /* On enlève le overflow-x: auto pour éviter le scroll global de la zone */
-}
-.carte {
-    flex-shrink: 0;    /* La carte ne se compresse JAMAIS */
-    width: fit-content;
-    padding: 12px;
-    background: #fff;
-    border: 4px solid var(--accent);
-}
+.bilan .chrono { font-size: 14px; }
 
-.status {
-    flex: 1;           /* Le tableau prend tout l'espace restant à droite */
-    min-width: 250px;  /* Empêche le tableau de devenir trop petit */
-    max-width: 600px;  /* Limite sa largeur max sur les très grands écrans */
-    margin: 0;
-}
-.status th,
-.status td {
-    padding: 10px 14px;
-    text-align: left;
-    border-bottom: 1px solid #2b3142;
-    white-space: normal; /* Autorise le retour à la ligne */
-    word-break: break-word; /* Coupe les mots trop longs si besoin */
-}
-.inner_minigame{
-        display: flex;
-        flex-direction: row;
-        align-items: center;
+/* ---------------------------------------------------------
+   ÉNIGME : iframe sous la progression, à côté du plan
+   --------------------------------------------------------- */
+.cadre-enigme {
+  display: block;
+  width: 100%;
+  height: 370px;
+  border: 1px solid var(--line);
+  background: var(--panel);
 }

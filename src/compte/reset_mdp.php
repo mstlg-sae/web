@@ -8,7 +8,7 @@ is_logged_redirect("./index.php?error=no_session");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connexion · BIT//ARCADE</title>
+  <title>Mot de passe - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../assets/style.css">
 </head>
 <body>
@@ -43,41 +43,31 @@ is_logged_redirect("./index.php?error=no_session");
           <label for="mdp_new">Nouveau mot de passe</label>
          <input type="password" id="mdp_new" name="mdp_new" required>
         </div>
-        <button class="bouton" type="submit" style="width:100%">Changer de mot de passe</button>
+        <button type="submit" class="bouton pleine-largeur">Changer de mot de passe</button>
       </form>
       <?php
       
       if(isset($_GET['error'])){
         echo "<div class='error'><p class='error_text'>";
         if ($_GET['error']=="wrong_login") {
-          // affichage d'un message d'erreur en cas d'identifiant invalide
-          echo "Le identifiant fournis ne sont pas valide";
+          echo "L'identifiant fourni n'est pas valide.";
         } elseif ($_GET['error']=="no_request") {
-          // affichage d'un message d'erreur en cas de requètes d'authentification invalide
-          // -> connection effectué mais requète invalide
-          echo "Les champs de nom d'utilisateur et de mot de passe doivent être fournis pour se connecter";
+          echo "Les champs de nom d'utilisateur et de mot de passe doivent être fournis pour se connecter.";
         }elseif ($_GET['error']=="no_role"){
-          // Erreur en cas d'acquisition du rôle lors de la connection
-          echo "Le rôle n'a pas pu être charger lors la connection, veuillez contacter un administrateur" ;
+          echo "Le rôle n'a pas pu être chargé lors de la connexion, veuillez contacter un administrateur." ;
         }elseif ($_GET['error']=="no_db_available"){
-          // affichage d'un message d'erreur en cas de requètes d'authentification vide
-          // -> tentative d'accès à un page pour personne connecté sans connection
-          echo "La Base de données est en erreur, veuillez contacter un administrateur" ;
+          echo "La base de données est en erreur, veuillez contacter un administrateur." ;
         }elseif ($_GET['error']=="no_session"){
-          // affichage d'un message d'erreur en cas de requètes d'authentification vide
-          // -> tentative d'accès à un page pour personne connecté sans connection
-          echo "Vous devez être connecté pour accèder à cette page" ;
+          echo "Vous devez être connecté pour accéder à cette page." ;
         } else {
-          // erreur générique
-          echo "Un erreur lors de la connexion est survenu";
+          echo "Une erreur est survenue lors de la connexion.";
         }
-        echo "</p><br><p class='error_code'>Code de l'erreur : '".$_GET['error']."'</p></div>";
+        echo "</p><br><p class='error_code'>Code de l'erreur : '".htmlspecialchars($_GET['error'])."'</p></div>";
       }
       if(isset($_GET['info'])) {
         echo "<div class='info'><p class='info_text'>";
         if ($_GET['info']=="sucess_signup") {
-          // affichage d'un message d'erreur en cas d'identifiant invalide
-          echo "L'utilisateur à été créer, connecter-vous avec les identifiant pour continuer";
+          echo "Le compte a été créé, connectez-vous avec vos identifiants pour continuer.";
         }
         echo "</p></div>";
       }
@@ -87,7 +77,6 @@ is_logged_redirect("./index.php?error=no_session");
   <footer>
     <div class="conteneur">
       <span>BIT//ARCADE</span>
-      <span class="page">compte/reset_mdp.php</span>
     </div>
   </footer>
 </body>

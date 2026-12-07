@@ -31,14 +31,14 @@ function connecter_debug($host=NULL, $user=NULL, $pass=NULL){
     }
     if ($connection){
         mysqli_set_charset($connection, "utf8mb4");
-        echo "<p>Connexion réussi</p>";
-        echo "<p>Informatiqn sur le serveur".mysqli_get_host_info($connection)." </p>";
+        echo "<p>Connexion réussie</p>";
+        echo "<p>Informations sur le serveur : ".mysqli_get_host_info($connection)." </p>";
         echo "<p>Version du serveur : <b>".mysqli_get_server_info($connection)."</b></p>";
-        echo "<p>Jeu de caratères ".mysqli_character_set_name($connection)."</p>";
+        echo "<p>Jeu de caractères ".mysqli_character_set_name($connection)."</p>";
 
     } else {
         echo "<p>Erreur lors de l'ouverture de la connexion</p>";
-        echo "<p>numéro de l'erreur ".mysqli_connect_errno()."</p>";
+        echo "<p>numéro de l'erreur : ".mysqli_connect_errno()."</p>";
         echo "<p>erreur : ".mysqli_connect_error()."</p>";
     }
     
@@ -48,7 +48,7 @@ function disconnect_debug($connection=NULL){
     if ($connection){
         $ok = mysqli_close($connection);
         if ($ok){
-            echo "Déconnextion réussi";
+            echo "Déconnexion réussie";
         }
         else{
             echo "Erreur lors de la déconnexion";
@@ -88,6 +88,11 @@ function is_logged(){
     return 0;
 }
 function inject_profil_button($compte_location){
+    # Le bouton n'est "actif" (surligné) que sur les pages du dossier compte/
+    $classe = '';
+    if (strpos($_SERVER['SCRIPT_NAME'], '/compte/') !== false) {
+        $classe = " class='actif'";
+    }
     if (is_logged()==1){
         $text = 'Profil';
         if ($_SESSION['role']=='adminsys'){
@@ -103,7 +108,7 @@ function inject_profil_button($compte_location){
         $text = 'Connexion';
         $page = $compte_location.'index.php';
     }
-    echo "<a href='".$page."' class='actif'>".$text."</a>";
+    echo "<a href='".$page."'".$classe.">".$text."</a>";
 }
 function is_logged_redirect($login_page_location){
     # Fonction qui renvoie sur la page de connection si l'utilisateur n'est pas connecter, 

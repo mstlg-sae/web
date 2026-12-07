@@ -9,7 +9,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon profil · BIT//ARCADE</title>
+  <title>Mon profil - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../assets/style.css">
 </head>
 <body>
@@ -30,39 +30,15 @@
   </header>
   <main>
     <div class="container">
-      <p class="eyebrow">Mon compte</p>
       <h1>Mon profil</h1>
 
       <hr class="divider">
 
       <p class="label">Joueur connecté</p>
       <p class="player" id="pseudo"><?php echo htmlspecialchars($_SESSION['login'])?></p>
-      <p class="note_player" class="note-player">NOTE : Cette page est exclusive au administrateur web</p>
+      <p class="note-player">Compte administrateur web</p>
       <hr class="divider">
 
-      <p class="label">Meilleurs scores personnels</p>
-      <div class="grid grid-3">
-        <div class="card score-card">
-          <span class="star" aria-hidden="true">★</span>
-          <h3 class="name">Astro Blaster</h3>
-          <p class="value">12 450</p>
-          <p class="date">14 janv. 2026</p>
-        </div>
-        <div class="card score-card">
-          <span class="star" style="color:#4aa3ff" aria-hidden="true">▶</span>
-          <h3 class="name">Snake Circuit</h3>
-          <p class="value">8 730</p>
-          <p class="date">21 janv. 2026</p>
-        </div>
-        <div class="card score-card">
-          <span class="star" aria-hidden="true">⊡</span>
-          <h3 class="name">Brick Breaker</h3>
-          <p class="value">5 210</p>
-          <p class="date">3 févr. 2026</p>
-        </div>
-      </div>
-
-      <hr class="divider">
 
       <a class="btn" href="logout.php?redirect=1&location=./index.php">Se déconnecter</a>
     </div>
@@ -70,7 +46,6 @@
   <footer class="site-footer">
     <div class="container">
       <span>BIT//ARCADE</span>
-      <span class="file">compte\adminweb.php</span>
     </div>
   </footer>
 </body>
