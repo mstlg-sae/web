@@ -39,25 +39,22 @@ include("./../function/php_lib.php");
         <p>Sélection</p>
         <div class="bloc">
           <article class="blocjeux">
-            <div class="blocjeu"><span>Genre 1 / Genre 2 si ya</span></div>
-            <h3>ESCAPE GAME</h3>
-            <p>Vous entrez au campus de L'IUT de Vélizy pour en sortir vous devez trouver la sortie en résolvant des énigmes mathématique.</p>
-            <p class="touches">clicke sur un batiment de la carte pour voir les énigmes et les résoudre dans le temps impartie</p>
-            <a href="./escape_game/index.php" class="bouton">JOUER</a>
+            <div class="blocjeu"><span>8 énigmes · 4 min · plan du campus</span></div>
+            <h3>Escape Game</h3>
+            <p>Tu es enfermé dans l'IUT de Vélizy. Résous les énigmes des 8 bâtiments avant la fin du chrono pour en sortir.</p>
+            <a href="./escape_game/index.php" class="bouton">Jouer</a>
           </article>
           <article class="blocjeux">
-            <div class="blocjeu"><span>Genre 1 / Genre 2 si ya</span></div>
-            <h3>nom du jeu</h3>
-            <p>description du jeu</p>
-            <p class="touches">comment jouer au jeu touches tsa</p>
-            <span class="bouton indisponible">Bientôt disponible</span>
+            <div class="blocjeu"><span>À venir</span></div>
+            <h3>Prochainement</h3>
+            <p>Un nouveau jeu arrive bientôt sur BIT//ARCADE.</p>
+            <span class="bouton indisponible">Bientôt</span>
           </article>
           <article class="blocjeux">
-            <div class="blocjeu"><span>Genre 1 / Genre 2 si ya</span></div>
-            <h3>nom du jeu</h3>
-            <p>description du jeu</p>
-            <p class="touches">comment jouer au jeu touches tsa</p>
-            <span class="bouton indisponible">Bientôt disponible</span>
+            <div class="blocjeu"><span>À venir</span></div>
+            <h3>Prochainement</h3>
+            <p>Un nouveau jeu arrive bientôt sur BIT//ARCADE.</p>
+            <span class="bouton indisponible">Bientôt</span>
           </article>
         </div>
       </div>
