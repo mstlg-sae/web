@@ -31,8 +31,8 @@ include("./function/php_lib.php");
     <section class="blocprincipal">
       <div class="conteneur">
         <p class="etiquette">Bienvenue</p>
-        <h1>Parcourt la liste et choissant un<br>Et profite</h1>
-        <p>Viens jouez a nos jeux</p>
+        <h1>Parcours la liste,<br>choisis un jeu<br>et amuse-toi !</h1>
+        <p>Viens jouer à nos jeux.</p>
         <a class="bouton" href="./jeux/index.php">Voir les jeux</a>
       </div>
     </section>
