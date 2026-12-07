@@ -7,7 +7,7 @@ include("./../function/php_lib.php");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jeux · BIT//ARCADE</title>
+  <title>Jeux - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../assets/style.css">
 </head>
 <body>
@@ -29,31 +29,24 @@ include("./../function/php_lib.php");
   <main>
     <section class="blocprincipal">
       <div class="conteneur">
-        <p class="etiquette">Jeux disponibles</p>
         <h1>Choisir un jeu.</h1>
-        <p>Mini-jeu, énigme, défi.<br>Choisis, joue, et tente de battre ton score.</p>
       </div>
     </section>
     <section class="selection">
       <div class="conteneur">
         <div class="bloc">
           <article class="blocjeux">
-            <div class="blocjeu"><span>8 énigmes · 4 min · plan du campus</span></div>
             <h3>Escape Game</h3>
-            <p>Tu es enfermé dans l'IUT de Vélizy. Résous les énigmes des 8 bâtiments avant la fin du chrono pour en sortir.</p>
+            <p>Sors de l'IUT en résolvant les énigmes des 8 bâtiments.</p>
             <a href="./escape_game/index.php" class="bouton">Jouer</a>
           </article>
           <article class="blocjeux">
-            <div class="blocjeu"><span>À venir</span></div>
-            <h3>Prochainement</h3>
-            <p>Un nouveau jeu arrive bientôt sur BIT//ARCADE.</p>
-            <span class="bouton indisponible">Bientôt</span>
+            <h3>Bientôt</h3>
+            <span class="bouton indisponible">Indisponible</span>
           </article>
           <article class="blocjeux">
-            <div class="blocjeu"><span>À venir</span></div>
-            <h3>Prochainement</h3>
-            <p>Un nouveau jeu arrive bientôt sur BIT//ARCADE.</p>
-            <span class="bouton indisponible">Bientôt</span>
+            <h3>Bientôt</h3>
+            <span class="bouton indisponible">Indisponible</span>
           </article>
         </div>
       </div>
@@ -61,7 +54,7 @@ include("./../function/php_lib.php");
   </main>
   <footer>
     <div class="conteneur">
-      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
+      <span>BIT//ARCADE</span>
     </div>
   </footer>
 </body>
