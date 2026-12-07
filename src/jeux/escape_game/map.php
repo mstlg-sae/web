@@ -80,8 +80,8 @@ $restant = escape_temps_restant();
             <ul class="defis">
 <?php foreach (ENIGMES as $numero => $enigme) { ?>
               <li>
-                <a href="./minigame/BAT<?= $numero ?>.php" target="enigme" class="<?= escape_est_resolue($numero) ? "resolu" : "" ?>">
-                  <span>Bâtiment <?= $numero ?> - <?= htmlspecialchars($enigme['nom']) ?></span>
+                <a href="./minigame/BAT<?= $numero ?>.php" target="enigme" title="<?= htmlspecialchars($enigme['nom']) ?>" class="<?= escape_est_resolue($numero) ? "resolu" : "" ?>">
+                  <span>Bâtiment <?= $numero ?></span>
                   <span class="defi-etat"><?= escape_est_resolue($numero) ? "Fait" : "À faire" ?></span>
                 </a>
               </li>
@@ -96,10 +96,7 @@ $restant = escape_temps_restant();
             </p>
           </section>
 
-          <section class="panneau">
-            <h2>Énigme</h2>
-            <iframe name="enigme" src="./minigame/accueil.html" title="Énigme du bâtiment choisi"></iframe>
-          </section>
+          <iframe name="enigme" class="cadre-enigme" src="./minigame/accueil.html" title="Énigme du bâtiment choisi"></iframe>
         </aside>
       </div>
     </div>
