@@ -29,7 +29,7 @@ include("./function/lib_escape.php");
             <nav>
                 <a href="./../../index.php">Accueil</a>
                 <a href="./../index.php" class="actif">Jeux</a>
-                <a href="./../compte/profil.php">Mon Profil</a>
+                <?php inject_profil_button("./../../compte/"); ?>
             </nav>
         </div>
     </header>
