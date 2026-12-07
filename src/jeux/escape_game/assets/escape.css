@@ -100,3 +100,107 @@
   min-height: 46px;
   padding-inline: 24px;
 }
+
+/* ---------------------------------------------------------
+   PAGE D'INTRODUCTION
+   --------------------------------------------------------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 56px 0 40px;
+}
+
+/* Photo de l'IUT et son crédit */
+.photo {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo figcaption {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.intro h1 {
+  margin-bottom: 20px;
+  font-size: clamp(30px, 5vw, 48px);
+}
+
+.intro .lead { margin-bottom: 24px; }
+
+.meilleur {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.meilleur strong { color: var(--accent); }
+
+/* Gros bouton « Commencer » */
+.bouton.commencer {
+  display: inline-block;
+  padding: 18px 56px;
+  font-size: 16px;
+}
+
+.alerte {
+  margin-top: 20px;
+  color: var(--red);
+}
+
+/* Règles : une carte par règle */
+.regles-section { padding-bottom: 80px; }
+
+.regles-section h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.regles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap);
+  list-style: none;
+}
+
+.regles li {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: border-color .15s;
+}
+
+.regles li:hover { border-color: var(--accent); }
+
+.regle-titre {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-family: var(--pixel);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.regles p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 32px;
+  }
+}
