@@ -9,7 +9,7 @@ profil_page_onlogged("");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscription · BIT//ARCADE</title>
+  <title>Inscription - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../assets/style.css">
 </head>
 <body>
@@ -31,7 +31,6 @@ profil_page_onlogged("");
   <main>
     <div class="conteneur">
       <form class="formulaire" action="signup-action.php" method="post">
-        <p class="etiquette">Nouveau joueur</p>
         <h1>Inscription.</h1>
         <div class="champ">
           <label for="login">Email (login)</label>
@@ -54,7 +53,7 @@ profil_page_onlogged("");
           ?>
           <input type="text" id="secur" name="secur" required>
         </div>
-        <button type="submit" class="bouton pleine-largeur">Créer mon compte →</button>
+        <button type="submit" class="bouton pleine-largeur">Créer mon compte</button>
         <p class="bas">Déjà un compte ? <a href="index.php">Se connecter</a></p>
       </form>
       <?php
@@ -91,7 +90,7 @@ profil_page_onlogged("");
   </main>
   <footer>
     <div class="conteneur">
-      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
+      <span>BIT//ARCADE</span>
     </div>
   </footer>
 </body>

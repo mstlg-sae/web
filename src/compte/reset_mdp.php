@@ -8,7 +8,7 @@ is_logged_redirect("./index.php?error=no_session");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mot de passe · BIT//ARCADE</title>
+  <title>Mot de passe - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../assets/style.css">
 </head>
 <body>
@@ -76,7 +76,7 @@ is_logged_redirect("./index.php?error=no_session");
   </main>
   <footer>
     <div class="conteneur">
-      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
+      <span>BIT//ARCADE</span>
     </div>
   </footer>
 </body>
