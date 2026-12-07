@@ -1,4 +1,4 @@
-/* Page du plan : plan à gauche, scores et défis à droite, énigme dans une fenêtre */
+/* Page du plan : plan à gauche, progression et énigme à droite */
 
 /* Plus large que le conteneur standard pour loger le plan (873 px) et la colonne */
 .conteneur.large {
@@ -8,12 +8,8 @@
 
 main > .conteneur { padding-block: 40px 64px; }
 
-main h1 { margin-bottom: 8px; }
+main h1 { margin-bottom: 24px; }
 
-.consigne {
-  color: var(--muted);
-  margin-bottom: 28px;
-}
 
 /* ---------------------------------------------------------
    MISE EN PAGE : deux colonnes sur grand écran
@@ -103,51 +99,26 @@ main h1 { margin-bottom: 8px; }
 .defis a.resolu .defi-etat { color: var(--accent); }
 
 /* ---------------------------------------------------------
-   FENÊTRE MODALE DE L'ÉNIGME
+   ÉNIGME AFFICHÉE SOUS LA PROGRESSION
    --------------------------------------------------------- */
-dialog {
-  width: min(540px, 94vw);
-  margin: auto;       /* la charte met margin: 0 partout : on recentre la fenêtre */
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--accent);
-}
-
-dialog::backdrop { background: rgba(15, 16, 21, .85); }
-
-.fenetre-entete {
+/* Temps restant et nombre de bâtiments terminés */
+.bilan {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-  text-transform: uppercase;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
-.fermer {
-  padding: 6px 12px;
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--muted);
-  border-radius: 2px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background .15s, color .15s, border-color .15s;
-}
+.bilan .chrono { font-size: 14px; }
 
-.fermer:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-}
-
-dialog iframe {
+.panneau iframe {
   display: block;
   width: 100%;
-  height: min(400px, 70vh);
-  border: 0;
+  height: 400px;
+  border: 1px solid var(--line);
+  background: var(--bg);
 }
