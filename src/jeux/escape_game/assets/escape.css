@@ -1,0 +1,23 @@
+/* Styles communs aux pages de l'escape game.
+   Les couleurs et les polices viennent de la charte : assets/style.css */
+
+/* ---------------------------------------------------------
+   CHRONO GLOBAL
+   --------------------------------------------------------- */
+.chrono {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  color: var(--accent);
+  font-family: var(--pixel);
+  font-size: 18px;
+  letter-spacing: .06em;
+  transition: color .15s, border-color .15s;
+}
+
+/* Moins de 30 secondes : le chrono devient rouge (classe ajoutée par chrono.js) */
+.chrono.urgent {
+  color: var(--red);
+  border-color: var(--red);
+}
