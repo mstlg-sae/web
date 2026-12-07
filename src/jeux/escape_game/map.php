@@ -19,15 +19,14 @@ if (escape_est_termine()) {
     exit;
 }
 
-$restant  = escape_temps_restant();
-$meilleur = get_score();
+$restant = escape_temps_restant();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plan du campus · BIT//ARCADE</title>
+  <title>Plan du campus - BIT//ARCADE</title>
   <link rel="stylesheet" href="<?= $root_folder ?>assets/style.css">
   <link rel="stylesheet" href="./assets/escape.css">
   <link rel="stylesheet" href="./assets/map.css">
@@ -51,9 +50,7 @@ $meilleur = get_score();
 
   <main>
     <div class="conteneur large">
-      <p class="etiquette">Escape Game</p>
       <h1>Plan du campus</h1>
-      <p class="consigne">Clique sur un bâtiment du plan pour ouvrir son énigme.</p>
 
       <div class="disposition">
         <!-- Colonne de gauche : le plan -->
@@ -79,56 +76,38 @@ $meilleur = get_score();
         <!-- Colonne de droite : scores puis défis -->
         <aside class="colonne">
           <section class="panneau">
-            <h2>Scores</h2>
-            <div class="stats">
-              <div class="stat">
-                <p class="label">Temps restant</p>
-                <!-- Le chrono est en pause tant qu'aucune énigme n'est ouverte -->
-                <div class="chrono" data-restant="<?= round($restant, 1) ?>" data-actif="0">
-                  <span class="chrono-temps"><?= escape_formater_temps($restant) ?></span>
-                </div>
-              </div>
-              <div class="stat">
-                <p class="label">Énigmes résolues</p>
-                <p class="valeur"><?= escape_nb_resolues() ?>/<?= NB_ENIGMES ?></p>
-              </div>
-              <div class="stat">
-                <p class="label">Meilleur score</p>
-                <p class="valeur"><?= $meilleur > 0 ? number_format($meilleur, 0, ',', ' ') : "—" ?></p>
-              </div>
-            </div>
-          </section>
-
-          <section class="panneau">
-            <h2>Défis</h2>
+            <h2>Progression</h2>
             <ul class="defis">
 <?php foreach (ENIGMES as $numero => $enigme) { ?>
               <li>
                 <a href="./minigame/BAT<?= $numero ?>.php" target="enigme" class="<?= escape_est_resolue($numero) ? "resolu" : "" ?>">
-                  <span>Bâtiment <?= $numero ?> · <?= htmlspecialchars($enigme['nom']) ?></span>
-                  <span class="defi-etat"><?= escape_est_resolue($numero) ? "Résolue ✓" : "À résoudre" ?></span>
+                  <span>Bâtiment <?= $numero ?> - <?= htmlspecialchars($enigme['nom']) ?></span>
+                  <span class="defi-etat"><?= escape_est_resolue($numero) ? "Fait" : "À faire" ?></span>
                 </a>
               </li>
 <?php } ?>
             </ul>
+            <p class="bilan">
+              <span>Terminé : <?= escape_nb_resolues() ?>/<?= NB_ENIGMES ?></span>
+              <!-- Le chrono tourne dans l'énigme ouverte : ici, valeur au chargement du plan -->
+              <span>Temps restant :
+                <span class="chrono" data-restant="<?= round($restant, 1) ?>" data-actif="0"><span class="chrono-temps"><?= escape_formater_temps($restant) ?></span></span>
+              </span>
+            </p>
+          </section>
+
+          <section class="panneau">
+            <h2>Énigme</h2>
+            <iframe name="enigme" src="./minigame/accueil.html" title="Énigme du bâtiment choisi"></iframe>
           </section>
         </aside>
       </div>
     </div>
   </main>
 
-  <!-- Fenêtre modale : l'énigme choisie s'affiche dans l'iframe -->
-  <dialog id="fenetre-enigme" aria-label="Énigme">
-    <div class="fenetre-entete">
-      <span>Énigme</span>
-      <button type="button" class="fermer" aria-label="Fermer l'énigme">Fermer ✕</button>
-    </div>
-    <iframe name="enigme" title="Énigme du bâtiment choisi"></iframe>
-  </dialog>
-
   <footer>
     <div class="conteneur">
-      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
+      <span>BIT//ARCADE</span>
     </div>
   </footer>
 </body>
