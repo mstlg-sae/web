@@ -39,8 +39,7 @@ include("./function/php_lib.php");
   </main>
   <footer>
     <div class="conteneur">
-      <span>BIT//ARCADE</span>
-      <span class="page">index.php</span>
+      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
     </div>
   </footer>
 </body>
