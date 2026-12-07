@@ -7,7 +7,7 @@ include("./function/php_lib.php");
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accueil · BIT//ARCADE</title>
+  <title>Accueil - BIT//ARCADE</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -30,16 +30,14 @@ include("./function/php_lib.php");
   <main>
     <section class="blocprincipal">
       <div class="conteneur">
-        <p class="etiquette">Bienvenue</p>
         <h1>Parcours la liste,<br>choisis un jeu<br>et amuse-toi !</h1>
-        <p>Viens jouer à nos jeux.</p>
         <a class="bouton" href="./jeux/index.php">Voir les jeux</a>
       </div>
     </section>
   </main>
   <footer>
     <div class="conteneur">
-      <span class="page">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
+      <span>BIT//ARCADE</span>
     </div>
   </footer>
 </body>
