@@ -7,7 +7,6 @@
 #   debut         : instant d'ouverture de l'énigme en cours (null si aucune)
 #   termine       : la partie est finie (8 énigmes résolues ou temps écoulé)
 #   temps_ecoule  : la partie s'est finie parce que le temps est écoulé
-#   score         : score de cette partie (temps restant en millisecondes)
 #
 # Le chrono global ne tourne que lorsqu'une énigme est ouverte :
 # temps restant = DUREE_TOTALE - temps_utilise - (maintenant - debut).
@@ -31,7 +30,6 @@ function escape_reset(): void
         'debut'         => null,
         'termine'       => false,
         'temps_ecoule'  => false,
-        'score'         => 0,
     ];
 }
 
@@ -63,10 +61,6 @@ function escape_nb_resolues(): int
     return count($_SESSION['escape']['resolues']);
 }
 
-function escape_score(): int
-{
-    return $_SESSION['escape']['score'];
-}
 
 // ===============================================================
 // CHRONO GLOBAL
@@ -140,8 +134,8 @@ function escape_resoudre(int $numero): void
 }
 
 /**
- * Termine la partie et enregistre le score en base (une seule fois).
- * Score = temps restant en millisecondes (0 si le temps est écoulé).
+ * Termine la partie et la marque comme finie en base (une seule fois).
+ * La table de l'équipe attend un entier : on lui envoie le temps restant en ms.
  * Le chrono doit déjà être en pause.
  */
 function escape_terminer(bool $temps_ecoule): void
@@ -153,9 +147,8 @@ function escape_terminer(bool $temps_ecoule): void
 
     $_SESSION['escape']['termine']      = true;
     $_SESSION['escape']['temps_ecoule'] = $temps_ecoule;
-    $_SESSION['escape']['score']        = $score;
 
-    # finish_game garde le meilleur score (GREATEST) : rejouer ne le fait pas baisser
+    # Rien n'est affiché au joueur : la base garde seulement la trace de la fin de partie
     init();
     finish_game($score);
 }
