@@ -88,6 +88,11 @@ function is_logged(){
     return 0;
 }
 function inject_profil_button($compte_location){
+    # Le bouton n'est "actif" (surligné) que sur les pages du dossier compte/
+    $classe = '';
+    if (strpos($_SERVER['SCRIPT_NAME'], '/compte/') !== false) {
+        $classe = " class='actif'";
+    }
     if (is_logged()==1){
         $text = 'Profil';
         if ($_SESSION['role']=='adminsys'){
@@ -103,7 +108,7 @@ function inject_profil_button($compte_location){
         $text = 'Connexion';
         $page = $compte_location.'index.php';
     }
-    echo "<a href='".$page."' class='actif'>".$text."</a>";
+    echo "<a href='".$page."'".$classe.">".$text."</a>";
 }
 function is_logged_redirect($login_page_location){
     # Fonction qui renvoie sur la page de connection si l'utilisateur n'est pas connecter, 
