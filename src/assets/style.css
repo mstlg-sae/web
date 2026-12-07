@@ -254,13 +254,6 @@ h1 {
   padding: 60px 0 100px;
 }
 
-.selection > .conteneur > p {
-  color: var(--muted);
-  font-size: 14px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-
 
 /* ---------------------------------------------------------
    06. GRILLES
@@ -359,12 +352,6 @@ h1 {
 .blocjeux p {
   color: var(--muted);
   margin-bottom: 14px;
-}
-
-.blocjeux .touches {
-  font-size: 13px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
 }
 
 
@@ -726,18 +713,6 @@ footer .page::before, .site-footer .file::before { width: 6px; height: 6px; marg
   .formulaire { width: calc(100% - 32px); padding-block: 36px 48px; }
   footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur { justify-content: center; text-align: center; }
 }
-
-.chrono-global {
-    font-size: 22px;
-    font-weight: bold;
-    color: var(--accent);
-    margin: 20px 0;
-}
-
-.chrono-global.urgent {
-    color: #ff5a5f;
-}
-
 
 /* Bouton pleine largeur (formulaires) */
 .pleine-largeur { width: 100%; }
