@@ -148,6 +148,6 @@ dialog::backdrop { background: rgba(15, 16, 21, .85); }
 dialog iframe {
   display: block;
   width: 100%;
-  height: min(480px, 70vh);
+  height: min(400px, 70vh);
   border: 0;
 }
