@@ -1,8 +1,8 @@
 // Script de la page du plan (map.php) :
 //   1. dessine le contour du bâtiment survolé,
-//   2. ouvre les énigmes dans une fenêtre modale (<dialog> + iframe).
+//   2. recharge le plan quand l'énigme affichée à droite est terminée.
 
-const DELAI_FERMETURE = 1000; // ms entre « énigme résolue » et la fermeture de la fenêtre
+const DELAI_RECHARGEMENT = 1000; // ms entre « énigme finie » et le rechargement
 
 // ─── 1. Contour du bâtiment survolé ─────────────────────────
 function dessiner(contour, zone) {
@@ -26,38 +26,22 @@ function ecouterZones() {
   }
 }
 
-// ─── 2. Fenêtre modale des énigmes ──────────────────────────
-function ecouterFenetre() {
-  const fenetre = document.getElementById("fenetre-enigme");
-  const cadre = fenetre.querySelector("iframe");
+// ─── 2. Énigme finie ────────────────────────────────────────
+// Les liens ont target="enigme" : le navigateur charge déjà la page dans
+// l'iframe. Quand l'énigme est finie, elle prévient le plan, qui se recharge
+// pour mettre à jour la progression (ou aller à la page de fin).
+function ecouterEnigme() {
+  const cadre = document.querySelector("iframe[name='enigme']");
 
-  // Les liens ont target="enigme" : le navigateur charge déjà la page dans
-  // l'iframe, il ne reste qu'à afficher la fenêtre.
-  for (const lien of document.querySelectorAll("[target='enigme']")) {
-    lien.addEventListener("click", () => fenetre.showModal());
-  }
-
-  // Fermeture : bouton, touche Échap ou clic à l'extérieur
-  fenetre.querySelector(".fermer").addEventListener("click", () => fenetre.close());
-  fenetre.addEventListener("click", (e) => {
-    if (e.target === fenetre) fenetre.close();
-  });
-
-  // Quelle que soit la façon de fermer, on recharge le plan : PHP arrête le
-  // chrono et met à jour les scores, la liste des défis (ou redirige vers
-  // la page de succès si la partie est terminée).
-  fenetre.addEventListener("close", () => window.location.reload());
-
-  // L'énigme prévient le plan quand elle est finie
   window.addEventListener("message", (e) => {
     if (e.origin !== window.location.origin || e.source !== cadre.contentWindow) return;
     if (e.data === "enigme-finie") {
-      setTimeout(() => fenetre.close(), DELAI_FERMETURE);
+      setTimeout(() => window.location.reload(), DELAI_RECHARGEMENT);
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   ecouterZones();
-  ecouterFenetre();
+  ecouterEnigme();
 });
