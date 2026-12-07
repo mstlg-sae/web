@@ -21,3 +21,82 @@
   color: var(--red);
   border-color: var(--red);
 }
+
+/* ---------------------------------------------------------
+   PANNEAUX ET STATISTIQUES (plan, page de succès)
+   --------------------------------------------------------- */
+.panneau {
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.panneau h2 {
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Plusieurs cases côte à côte, qui passent à la ligne si la place manque */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--gap);
+}
+
+.stat .label { margin-bottom: 8px; }
+
+.stat .valeur {
+  font-family: var(--pixel);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+/* ---------------------------------------------------------
+   PAGE DE SUCCÈS
+   --------------------------------------------------------- */
+.resultat { padding: 56px 0 72px; }
+
+.resultat h1 {
+  margin-bottom: 16px;
+  font-size: clamp(28px, 5vw, 44px);
+}
+
+.resultat .lead { margin-bottom: 32px; }
+
+.resultat .stats {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.record {
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+/* Variante « temps écoulé » : plus sobre, couleur d'alerte à la place de l'accent */
+.resultat.perdu h1 { color: var(--red); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  margin-top: 32px;
+}
+
+.actions .bouton {
+  min-width: 180px;
+  padding-inline: 32px;
+}
+
+.actions .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 24px;
+}

@@ -74,36 +74,6 @@ main h1 { margin-bottom: 8px; }
   gap: 24px;
 }
 
-.panneau {
-  padding: 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-
-.panneau h2 {
-  margin-bottom: 16px;
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-/* Scores : trois cases côte à côte */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: var(--gap);
-}
-
-.stat .label { margin-bottom: 8px; }
-
-.stat .valeur {
-  font-family: var(--pixel);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-
 /* Défis : une ligne par bâtiment */
 .defis { list-style: none; }
 
