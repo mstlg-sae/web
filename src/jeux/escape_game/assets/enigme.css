@@ -83,3 +83,10 @@ body { align-items: center; }
 }
 
 .etat.perdu { color: var(--red); }
+
+/* Page d'attente : aucune énigme n'est encore choisie */
+.attente {
+  margin: auto;
+  padding: 24px;
+  color: var(--muted);
+}
