@@ -1,4 +1,4 @@
-// Script d'une page d'énigme (affichée dans l'iframe de la fenêtre modale).
+// Script d'une page d'énigme (affichée dans l'iframe à côté du plan).
 // Quand l'énigme est terminée, on prévient la page parente (le plan)
 // qui ferme la fenêtre et recharge l'affichage.
 

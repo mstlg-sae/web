@@ -73,7 +73,7 @@ $restant = escape_temps_restant();
           </div>
         </div>
 
-        <!-- Colonne de droite : scores puis défis -->
+        <!-- Colonne de droite : progression puis énigme -->
         <aside class="colonne">
           <section class="panneau">
             <h2>Progression</h2>
