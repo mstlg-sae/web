@@ -38,7 +38,7 @@
 
       <p class="label">Joueur connecté</p>
       <p class="player" id="pseudo"><?php echo htmlspecialchars($_SESSION['login'])?></p>
-      <p class="note_player" class="note-player">NOTE : Cette page est exclusive au administrateur système</p>
+      <p class="note-player">Compte administrateur système</p>
       <hr class="divider">
 
       <p class="label">Meilleurs scores personnels</p>
