@@ -67,7 +67,7 @@ $restant = escape_temps_restant();
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Énigme <?= $numero ?> · BIT//ARCADE</title>
+  <title>Énigme <?= $numero ?> - BIT//ARCADE</title>
   <link rel="stylesheet" href="./../../../assets/style.css">
   <link rel="stylesheet" href="./../assets/escape.css">
   <link rel="stylesheet" href="./../assets/enigme.css">
@@ -77,7 +77,7 @@ $restant = escape_temps_restant();
 <body>
   <div class="enigme" data-fin="<?= $fin ? 1 : 0 ?>">
     <div class="enigme-entete">
-      <p class="numero">Bâtiment <?= $numero ?> · <?= htmlspecialchars(ENIGMES[$numero]['nom']) ?></p>
+      <p class="numero">Bâtiment <?= $numero ?> - <?= htmlspecialchars(ENIGMES[$numero]['nom']) ?></p>
       <div class="chrono" data-restant="<?= round($restant, 1) ?>" data-actif="<?= $etat === "ouverte" ? 1 : 0 ?>">
         <span class="chrono-temps"><?= escape_formater_temps($restant) ?></span>
       </div>
@@ -99,7 +99,7 @@ $restant = escape_temps_restant();
     <p class="message <?= $classe ?>"><?= $message ?></p>
 
 <?php } elseif ($etat === "resolue") { ?>
-    <p class="etat"><?= $message !== "" ? $message : "Énigme déjà résolue ✓" ?></p>
+    <p class="etat"><?= $message !== "" ? $message : "Énigme déjà résolue." ?></p>
 
 <?php } else { ?>
     <p class="etat perdu">
