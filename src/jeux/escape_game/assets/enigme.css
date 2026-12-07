@@ -1,0 +1,85 @@
+/* Page d'une énigme (affichée dans l'iframe de la fenêtre modale).
+   Les couleurs et les polices viennent de la charte : assets/style.css */
+
+body { align-items: center; }
+
+.enigme {
+  width: min(100% - 32px, 460px);
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+/* Ligne du haut : numéro du bâtiment à gauche, chrono à droite */
+.enigme-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.numero {
+  color: var(--accent);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.enigme h1 {
+  font-size: 22px;
+  margin: 14px 0 16px;
+  letter-spacing: .04em;
+}
+
+.question {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Champs de réponse (deux champs pour l'énigme 8) */
+.champs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 16px;
+}
+
+.champs input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 18px;
+  transition: border-color .15s;
+}
+
+.champs input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.enigme .bouton { width: 100%; }
+
+/* Retour après une réponse */
+.message {
+  min-height: 1.5em;
+  margin-top: 16px;
+}
+
+.message.rate  { color: var(--red); }
+.message.bravo { color: var(--accent); }
+
+/* Énigme déjà résolue ou partie terminée : pas de formulaire */
+.etat {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--accent);
+}
+
+.etat.perdu { color: var(--red); }
