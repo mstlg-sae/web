@@ -738,3 +738,9 @@ footer .page::before, .site-footer .file::before { width: 6px; height: 6px; marg
     color: #ff5a5f;
 }
 
+
+/* Bouton pleine largeur (formulaires) */
+.pleine-largeur { width: 100%; }
+
+/* Icône bleue des cartes de score */
+.score-card .star.star-bleu { color: var(--blue); }
