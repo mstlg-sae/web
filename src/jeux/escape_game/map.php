@@ -41,7 +41,7 @@ if (!init()){
             <nav>
                 <a href="./../../index.php">Accueil</a>
                 <a href="./../index.php" class="actif">Jeux</a>
-                <a href="./../compte/profil.php" class="actif">Mon Profil</a>
+                <?php inject_profil_button("./../../compte/"); ?>
             </nav>
         </div>
     </header>
