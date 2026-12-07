@@ -36,7 +36,6 @@ include("./../function/php_lib.php");
     </section>
     <section class="selection">
       <div class="conteneur">
-        <p>Sélection</p>
         <div class="bloc">
           <article class="blocjeux">
             <div class="blocjeu"><span>8 énigmes · 4 min · plan du campus</span></div>
