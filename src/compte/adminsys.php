@@ -70,8 +70,7 @@
   </main>
   <footer class="site-footer">
     <div class="container">
-      <span>BIT//ARCADE</span>
-      <span class="file">compte\adminsys.php</span>
+      <span class="file">BIT//ARCADE · SAE 2025-2026 · IUT de Vélizy</span>
     </div>
   </footer>
 </body>
