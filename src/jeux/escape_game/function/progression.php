@@ -7,6 +7,7 @@
 #   debut         : instant d'ouverture de l'énigme en cours (null si aucune)
 #   termine       : la partie est finie (8 énigmes résolues ou temps écoulé)
 #   temps_ecoule  : la partie s'est finie parce que le temps est écoulé
+#   score         : score de la partie (calculé à la fin)
 #
 # Le chrono global ne tourne que lorsqu'une énigme est ouverte :
 # temps restant = DUREE_TOTALE - temps_utilise - (maintenant - debut).
@@ -15,6 +16,8 @@ include_once __DIR__ . "/bdd_interact.php";
 include_once __DIR__ . "/enigmes.php";
 
 const DUREE_TOTALE = 240;   # budget global : 4 minutes pour les 8 énigmes
+const POINTS_PAR_NIVEAU = 200;    # points gagnés par bâtiment résolu
+const BONUS_FIN = 1000;           # bonus si les 8 bâtiments sont résolus
 
 // ===============================================================
 // ÉTAT DE LA PARTIE
@@ -30,6 +33,7 @@ function escape_reset(): void
         'debut'         => null,
         'termine'       => false,
         'temps_ecoule'  => false,
+        'score'         => 0,
     ];
 }
 
@@ -134,21 +138,36 @@ function escape_resoudre(int $numero): void
 }
 
 /**
- * Termine la partie et la marque comme finie en base (une seule fois).
- * La table de l'équipe attend un entier : on lui envoie le temps restant en ms.
+ * Score = a x 200 + b + c
+ *   a : nombre de bâtiments résolus
+ *   b : millisecondes restantes au chrono (0 si le temps est écoulé)
+ *   c : bonus de 1000 points si les 8 bâtiments sont résolus, sinon 0
+ */
+function escape_calculer_score(int $niveaux, float $restant_s, bool $tout_reussi): int
+{
+    $b = (int) round(max($restant_s, 0) * 1000);
+    $c = $tout_reussi ? BONUS_FIN : 0;
+    return $niveaux * POINTS_PAR_NIVEAU + $b + $c;
+}
+
+/**
+ * Termine la partie et enregistre le score (une seule fois).
  * Le chrono doit déjà être en pause.
+ * La base ne garde que le meilleur score du joueur.
  */
 function escape_terminer(bool $temps_ecoule): void
 {
     if (escape_est_termine()) {
         return;
     }
-    $score = (int) round(escape_temps_restant() * 1000);
+    # Temps écoulé : il ne reste rien au chrono
+    $restant = $temps_ecoule ? 0 : escape_temps_restant();
+    $score   = escape_calculer_score(escape_nb_resolues(), $restant, escape_nb_resolues() === NB_ENIGMES);
 
     $_SESSION['escape']['termine']      = true;
     $_SESSION['escape']['temps_ecoule'] = $temps_ecoule;
+    $_SESSION['escape']['score']        = $score;
 
-    # Rien n'est affiché au joueur : la base garde seulement la trace de la fin de partie
     init();
     finish_game($score);
 }
