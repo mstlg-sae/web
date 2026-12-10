@@ -71,32 +71,8 @@ function init_game(): bool
 }
 function get_score(): ?int
 {
-    global $table_escape_game, $login;
-
-    $connect = connecter(DB_HOST, DB_USER, DB_PASS);
-    if (!$connect) {
-        return null;
-    }
-    if (!mysqli_select_db($connect, DB_NAME)) {
-        disconnect($connect);
-        return null;
-    }
-
-    $sql  = "SELECT `Score` FROM `$table_escape_game` WHERE `username` = ?";
-    $stmt = $connect->prepare($sql);
-    if (!$stmt) {
-        disconnect($connect);
-        return null;
-    }
-
-    $stmt->bind_param("s", $login);
-    $stmt->execute();
-    $stmt->bind_result($score);
-    $found = $stmt->fetch();
-    $stmt->close();
-
-    disconnect($connect);
-    return $found ? (int)$score : null;
+    global $login;
+    return meilleur_score_escape($login);
 }
 
 function is_finished(): bool

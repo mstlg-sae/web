@@ -164,5 +164,58 @@ function email_syntax_check(string $email): bool
     $tld = substr($tld, 1);
     return strlen($tld) >= 2 && ctype_alpha($tld);
 }
+function formater_nombre(int $n): string
+{
+    return number_format($n, 0, ',', ' ');
+}
+function meilleur_score_escape(string $login): ?int
+{
+    $connect = connecter(DB_HOST, DB_USER, DB_PASS);
+    if (!$connect) {
+        return null;
+    }
+    if (!mysqli_select_db($connect, DB_NAME)) {
+        disconnect($connect);
+        return null;
+    }
+    $stmt = $connect->prepare("SELECT `Score` FROM `escape_game` WHERE `username` = ?");
+    if (!$stmt) {
+        disconnect($connect);
+        return null;
+    }
+    $stmt->bind_param("s", $login);
+    $stmt->execute();
+    $stmt->bind_result($score);
+    $trouve = $stmt->fetch();
+    $stmt->close();
+    disconnect($connect);
+    return $trouve ? (int)$score : null;
+}
+function classement_escape(int $limite = 10): array
+{
+    $connect = connecter(DB_HOST, DB_USER, DB_PASS);
+    if (!$connect) {
+        return [];
+    }
+    if (!mysqli_select_db($connect, DB_NAME)) {
+        disconnect($connect);
+        return [];
+    }
+    $stmt = $connect->prepare("SELECT `username`, `Score` FROM `escape_game` WHERE `Score` > 0 ORDER BY `Score` DESC LIMIT ?");
+    if (!$stmt) {
+        disconnect($connect);
+        return [];
+    }
+    $stmt->bind_param("i", $limite);
+    $stmt->execute();
+    $stmt->bind_result($username, $score);
+    $classement = [];
+    while ($stmt->fetch()) {
+        $classement[] = ['username' => $username, 'score' => (int)$score];
+    }
+    $stmt->close();
+    disconnect($connect);
+    return $classement;
+}
 ?>
 
