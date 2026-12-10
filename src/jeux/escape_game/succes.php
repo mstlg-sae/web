@@ -19,10 +19,6 @@ $bonus          = $gagne ? BONUS_FIN : 0;
 $restant_ms     = $_SESSION['escape']['score'] - $points_niveaux - $bonus;
 $meilleur       = get_score();
 
-function formater_nombre(int $n): string
-{
-    return number_format($n, 0, ',', ' ');
-}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
