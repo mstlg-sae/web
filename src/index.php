@@ -1,8 +1,6 @@
 <?php
 session_start();
 include("./function/php_lib.php");
-$classement = classement_escape(10);
-$moi = is_logged() ? $_SESSION['login'] : null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -34,29 +32,6 @@ $moi = is_logged() ? $_SESSION['login'] : null;
       <div class="conteneur">
         <h1>Parcours la liste,<br>choisis un jeu<br>et amuse-toi !</h1>
         <a class="bouton" href="./jeux/index.php">Voir les jeux</a>
-      </div>
-    </section>
-    <section class="classement">
-      <div class="conteneur">
-        <h2>Classement</h2>
-        <?php if (empty($classement)) { ?>
-        <p>Aucune partie terminée pour l'instant.</p>
-        <?php } else { ?>
-        <table>
-          <thead>
-            <tr><th>Rang</th><th>Joueur</th><th>Score</th></tr>
-          </thead>
-          <tbody>
-            <?php foreach ($classement as $i => $ligne) { ?>
-            <tr<?php if ($ligne['username'] === $moi) { echo ' class="moi"'; } ?>>
-              <td><?php echo $i + 1; ?></td>
-              <td><?php echo htmlspecialchars($ligne['username']); ?></td>
-              <td><?php echo formater_nombre($ligne['score']); ?></td>
-            </tr>
-            <?php } ?>
-          </tbody>
-        </table>
-        <?php } ?>
       </div>
     </section>
   </main>
