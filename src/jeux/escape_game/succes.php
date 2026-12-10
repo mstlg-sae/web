@@ -1,5 +1,4 @@
 <?php
-# Écran de fin : victoire ou temps écoulé.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 include("./function/progression.php");
@@ -7,7 +6,6 @@ include("./function/progression.php");
 escape_init();
 escape_mettre_en_pause();
 
-# On n'arrive ici qu'une fois la partie finie
 if (!escape_est_termine()) {
     header("Location: map.php");
     exit;
@@ -16,13 +14,11 @@ if (!escape_est_termine()) {
 $nb_resolues = escape_nb_resolues();
 $gagne       = ($nb_resolues === NB_ENIGMES);
 
-# Détail du score (même calcul que dans escape_terminer)
 $points_niveaux = $nb_resolues * POINTS_PAR_NIVEAU;
 $bonus          = $gagne ? BONUS_FIN : 0;
 $restant_ms     = $_SESSION['escape']['score'] - $points_niveaux - $bonus;
 $meilleur       = get_score();
 
-# Nombre avec un espace comme séparateur de milliers
 function formater_nombre(int $n): string
 {
     return number_format($n, 0, ',', ' ');
@@ -67,7 +63,6 @@ function formater_nombre(int $n): string
         <?php } ?>
 
         <div class="actions">
-          <!-- rejouer.php remet la progression à zéro -->
           <form method="post" action="rejouer.php">
             <button class="bouton" type="submit">Rejouer</button>
           </form>

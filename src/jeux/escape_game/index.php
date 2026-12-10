@@ -1,5 +1,4 @@
 <?php
-# Page d'introduction de l'escape game : scénario, règles et bouton pour commencer.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 ?>

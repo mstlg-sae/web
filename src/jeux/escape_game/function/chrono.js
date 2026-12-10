@@ -1,12 +1,7 @@
-// Affichage du chrono global.
-// Le calcul du temps est fait par PHP : ce script ne fait qu'afficher
-// le nombre de secondes donné dans l'attribut data-restant.
-//   data-restant : secondes restantes au moment du chargement de la page
-//   data-actif="1" : le décompte tourne (une énigme est ouverte)
+// Le temps est calculé par PHP : ce script ne fait qu'afficher data-restant (secondes).
 
-const SEUIL_URGENCE = 30; // le chrono devient rouge sous 30 secondes
+const SEUIL_URGENCE = 30;
 
-// 125 secondes -> "02:05"
 function formaterTemps(secondes) {
   const minutes = Math.floor(secondes / 60);
   const reste = secondes % 60;
@@ -23,7 +18,6 @@ function demarrerChrono(chrono) {
     chrono.classList.toggle("urgent", restant < SEUIL_URGENCE);
 
     if (restant === 0 && chrono.dataset.actif === "1") {
-      // Temps écoulé : on recharge la page, PHP termine alors la partie
       window.location.assign(window.location.href);
     }
   }

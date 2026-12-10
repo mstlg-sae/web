@@ -1,6 +1,4 @@
 <?php
-# Rejouer : remet la progression de la session à zéro, puis retourne au plan.
-# La base n'est pas modifiée : la table garde seulement la trace des parties finies.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 include("./function/progression.php");

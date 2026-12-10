@@ -1,5 +1,4 @@
 <?php
-# Énigme du bâtiment 8 : la page est construite par le gabarit commun.
 $numero   = 8;
 $titre    = "L'équation mystère";
 $question = "x² − x = 12. Trouve les deux solutions.";

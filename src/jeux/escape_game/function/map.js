@@ -1,10 +1,5 @@
-// Script de la page du plan (map.php) :
-//   1. dessine le contour du bâtiment survolé,
-//   2. recharge le plan quand l'énigme affichée à droite est terminée.
+const DELAI_RECHARGEMENT = 1000;
 
-const DELAI_RECHARGEMENT = 1000; // ms entre « énigme finie » et le rechargement
-
-// ─── 1. Contour du bâtiment survolé ─────────────────────────
 function dessiner(contour, zone) {
   const c = zone.coords.split(",");
   if (zone.shape === "circle") {
@@ -26,10 +21,6 @@ function ecouterZones() {
   }
 }
 
-// ─── 2. Énigme finie ────────────────────────────────────────
-// Les liens ont target="enigme" : le navigateur charge déjà la page dans
-// l'iframe. Quand l'énigme est finie, elle prévient le plan, qui se recharge
-// pour mettre à jour la progression (ou aller à la page de fin).
 function ecouterEnigme() {
   const cadre = document.querySelector("iframe[name='enigme']");
 

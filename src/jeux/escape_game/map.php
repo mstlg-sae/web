@@ -1,19 +1,16 @@
 <?php
-# Plan du campus : le joueur choisit un bâtiment, son énigme s'ouvre dans une fenêtre.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 include("./function/progression.php");
 
-# La ligne de partie du joueur doit exister en base
 if (!init()) {
     header("Location: index.php?error=error_init");
     exit;
 }
 
 escape_init();
-escape_mettre_en_pause();   # le plan est affiché : aucune énigme n'est ouverte
+escape_mettre_en_pause();
 
-# Partie finie (8 énigmes résolues ou temps écoulé) : on affiche le résultat
 if (escape_est_termine()) {
     header("Location: succes.php");
     exit;
@@ -53,10 +50,8 @@ $restant = escape_temps_restant();
       <h1>Plan du campus</h1>
 
       <div class="disposition">
-        <!-- Colonne de gauche : le plan -->
         <div class="carte">
           <map name="primary">
-            <!-- Chaque zone ouvre l'énigme dans l'iframe nommée « enigme » -->
             <area shape="rect" coords="244,94,286,253" href="./minigame/BAT1.php" target="enigme" alt="Aller à l'énigme du bâtiment 1 : Garros">
             <area shape="poly" coords="232,253,359,253,359,387,282,387,282,292,232,292" href="./minigame/BAT2.php" target="enigme" alt="Aller à l'énigme du bâtiment 2 : Boucher">
             <area shape="rect" coords="360,92,724,285" href="./minigame/BAT3.php" target="enigme" alt="Aller à l'énigme du bâtiment 3 : Bastié">
@@ -68,12 +63,10 @@ $restant = escape_temps_restant();
           </map>
           <div class="plan">
             <img src="./assets/map.png" usemap="#primary" alt="Plan de l'IUT de Vélizy">
-            <!-- Calque où map.js dessine le contour du bâtiment survolé -->
             <svg id="contour" width="873" height="553"></svg>
           </div>
         </div>
 
-        <!-- Colonne de droite : progression puis énigme -->
         <aside class="colonne">
           <section class="panneau">
             <h2>Progression</h2>
@@ -89,7 +82,6 @@ $restant = escape_temps_restant();
             </ul>
             <p class="bilan">
               <span>Terminé : <?= escape_nb_resolues() ?>/<?= NB_ENIGMES ?></span>
-              <!-- Le chrono tourne dans l'énigme ouverte : ici, valeur au chargement du plan -->
               <span>Temps restant :
                 <span class="chrono" data-restant="<?= round($restant, 1) ?>" data-actif="0"><span class="chrono-temps"><?= escape_formater_temps($restant) ?></span></span>
               </span>
