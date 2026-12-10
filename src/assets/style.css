@@ -343,6 +343,10 @@ h1 {
 .formulaire .bas a { color: var(--accent); }
 
 
+.score-jeu {
+  margin-bottom: 18px;
+}
+
 .player {
   font-family: var(--pixel);
   font-weight: 700;

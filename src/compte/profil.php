@@ -1,6 +1,7 @@
   <?php
   include("./../function/php_lib.php");
   is_logged_redirect("./index.php?error=no_session");
+  $meilleur = meilleur_score_escape($_SESSION['login']);
   ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -37,6 +38,12 @@
       <p class="player" id="pseudo"><?php echo htmlspecialchars($_SESSION['login'])?></p>
       <hr class="divider">
 
+      <p class="label">Escape Game</p>
+      <p class="score-jeu">
+        <?php echo $meilleur ? "Meilleur score : " . formater_nombre($meilleur) : "Pas encore joué"; ?>
+      </p>
+      <a class="btn" href="./../jeux/escape_game/index.php">Jouer</a>
+      <hr class="divider">
 
       <a class="btn" href="logout.php?redirect=1&location=./index.php">Se déconnecter</a>
       <a class="btn" href="reset_mdp.php">Changer de mot de passe</a>
