@@ -55,10 +55,34 @@
   background: linear-gradient(90deg, rgba(15, 16, 21, .94), rgba(15, 16, 21, .72));
 }
 
-.intro-contenu {
+.intro-disposition {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
   padding-block: 56px;
-  max-width: 720px;
-  margin-inline: max(20px, calc((100% - 1180px) / 2));
+}
+
+.intro-contenu {
+  flex: 1;
+  max-width: 640px;
+}
+
+.intro-disposition .classement {
+  flex: 0 1 400px;
+}
+
+.intro-disposition .classement table {
+  background: rgba(26, 28, 36, .9);
+}
+
+@media (max-width: 900px) {
+  .intro-disposition {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .intro-disposition .classement { flex-basis: auto; }
 }
 
 .intro-contenu h1 {
