@@ -1,6 +1,3 @@
-/* Page du plan : plan à gauche, progression et énigme à droite */
-
-/* Plus large que le conteneur standard pour loger le plan (873 px) et la colonne */
 .conteneur.large {
   width: min(1320px, calc(100% - 40px));
   max-width: 1320px;
@@ -8,16 +5,12 @@
 
 main > .conteneur { padding-block: 24px 48px; }
 
-/* Titre plus petit : le plan et l'énigme tiennent à l'écran */
 main h1 {
   font-size: clamp(28px, 4vw, 40px);
   margin: 0 0 20px;
 }
 
 
-/* ---------------------------------------------------------
-   MISE EN PAGE : deux colonnes sur grand écran
-   --------------------------------------------------------- */
 .disposition {
   display: grid;
   grid-template-columns: minmax(0, max-content) minmax(280px, 1fr);
@@ -25,19 +18,15 @@ main h1 {
   align-items: start;
 }
 
-/* Sous 1240 px, les colonnes s'empilent */
 @media (max-width: 1240px) {
   .disposition { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---------------------------------------------------------
-   LE PLAN
-   --------------------------------------------------------- */
 .carte {
   padding: 12px;
   background: #fff;
   border: 1px solid var(--line);
-  overflow-x: auto;   /* le plan garde sa taille : on le fait défiler si l'écran est étroit */
+  overflow-x: auto;
 }
 
 /* Le plan garde sa taille réelle, sinon les zones cliquables se décalent */
@@ -65,16 +54,12 @@ main h1 {
   stroke-width: 3;
 }
 
-/* ---------------------------------------------------------
-   COLONNE DE DROITE
-   --------------------------------------------------------- */
 .colonne {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* Progression : les 8 bâtiments sur deux colonnes */
 .defis {
   list-style: none;
   display: grid;
@@ -105,7 +90,6 @@ main h1 {
 
 .defis a.resolu .defi-etat { color: var(--accent); }
 
-/* Temps restant et nombre de bâtiments terminés */
 .bilan {
   display: flex;
   flex-wrap: wrap;
@@ -120,9 +104,6 @@ main h1 {
 
 .bilan .chrono { font-size: 14px; }
 
-/* ---------------------------------------------------------
-   ÉNIGME : iframe sous la progression, à côté du plan
-   --------------------------------------------------------- */
 .cadre-enigme {
   display: block;
   width: 100%;

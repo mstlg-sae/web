@@ -1,37 +1,27 @@
 <?php
-# Gabarit commun des 8 énigmes.
-# Chaque BATn.php définit ces variables puis inclut ce fichier :
-#   $numero   : numéro du bâtiment (1 à 8)
-#   $titre    : titre de l'énigme
-#   $question : énoncé
-#   $champs   : un texte d'aide (placeholder) par champ de réponse
-#
-# La réponse est vérifiée ici, côté serveur (voir enigmes.php).
+# Variables attendues : $numero, $titre, $question, $champs (un placeholder par champ)
 
 include_once __DIR__ . "/progression.php";
 
 escape_init();
-escape_mettre_en_pause();   # on compte le temps passé sur l'énigme précédente
+escape_mettre_en_pause();
 
-$etat    = "ouverte";   # ouverte, resolue (déjà faite) ou termine (partie finie)
+$etat    = "ouverte";
 $message = "";
 $classe  = "";
-$fin     = false;       # true : on prévient le plan pour qu'il ferme la fenêtre
+$fin     = false;
 $envoi   = ($_SERVER['REQUEST_METHOD'] === 'POST');
 
 if (escape_est_termine()) {
-    # La partie est finie (8 énigmes faites ou temps écoulé) : on refuse l'énigme
     $etat = "termine";
     $fin  = true;
     http_response_code(403);
 } elseif (escape_est_resolue($numero)) {
-    # Énigme déjà faite : pas de formulaire, et un envoi est refusé
     $etat = "resolue";
     if ($envoi) {
         http_response_code(403);
     }
 } elseif ($envoi) {
-    # On récupère les champs rep1, rep2... envoyés par le formulaire
     $saisies = [];
     foreach ($champs as $i => $aide) {
         $saisies[] = $_POST["rep" . ($i + 1)] ?? "";
@@ -47,7 +37,6 @@ if (escape_est_termine()) {
             $message = "Bravo, tu as résolu les 8 énigmes !";
         }
     } elseif (escape_est_termine()) {
-        # Réponse envoyée trop tard : le temps s'est écoulé pendant la saisie
         $etat = "termine";
         $fin  = true;
     } else {
@@ -56,7 +45,6 @@ if (escape_est_termine()) {
     }
 }
 
-# Tant que l'énigme est ouverte, le chrono tourne
 if ($etat === "ouverte") {
     escape_demarrer_chrono();
 }

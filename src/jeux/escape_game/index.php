@@ -1,5 +1,4 @@
 <?php
-# Page d'introduction de l'escape game : scénario, règles et bouton pour commencer.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 ?>
@@ -38,6 +37,7 @@ include("./function/lib_escape.php");
         <li>Tu as 4:00 pour les 8 énigmes.</li>
         <li>Le chrono ne tourne que lorsqu'une énigme est ouverte.</li>
         <li>La partie se termine quand les 8 bâtiments sont faits ou que le temps est écoulé.</li>
+        <li>Score : 200 points par bâtiment, plus le temps restant en millisecondes, plus 1 000 points si tu réussis les 8 bâtiments.</li>
       </ul>
       <a class="bouton commencer" href="./map.php">Commencer</a>
       <?php if (isset($_GET['error']) && $_GET['error'] === "error_init") { ?>

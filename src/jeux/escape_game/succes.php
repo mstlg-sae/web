@@ -1,5 +1,4 @@
 <?php
-# Écran de fin : victoire ou temps écoulé.
 $root_folder = "./../../";
 include("./function/lib_escape.php");
 include("./function/progression.php");
@@ -7,7 +6,6 @@ include("./function/progression.php");
 escape_init();
 escape_mettre_en_pause();
 
-# On n'arrive ici qu'une fois la partie finie
 if (!escape_est_termine()) {
     header("Location: map.php");
     exit;
@@ -15,6 +13,16 @@ if (!escape_est_termine()) {
 
 $nb_resolues = escape_nb_resolues();
 $gagne       = ($nb_resolues === NB_ENIGMES);
+
+$points_niveaux = $nb_resolues * POINTS_PAR_NIVEAU;
+$bonus          = $gagne ? BONUS_FIN : 0;
+$restant_ms     = $_SESSION['escape']['score'] - $points_niveaux - $bonus;
+$meilleur       = get_score();
+
+function formater_nombre(int $n): string
+{
+    return number_format($n, 0, ',', ' ');
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -46,9 +54,15 @@ $gagne       = ($nb_resolues === NB_ENIGMES);
         <h1><?= $gagne ? "Tu es sorti de l'IUT !" : "Temps écoulé" ?></h1>
         <p class="bilan-final">Bâtiments terminés : <?= $nb_resolues ?>/<?= NB_ENIGMES ?></p>
         <p class="bilan-final">Temps utilisé : <?= escape_formater_temps(escape_temps_utilise()) ?></p>
+        <p class="bilan-final">Niveaux : <?= $nb_resolues ?> × <?= POINTS_PAR_NIVEAU ?> = <?= formater_nombre($points_niveaux) ?></p>
+        <p class="bilan-final">Temps restant : <?= formater_nombre($restant_ms) ?> ms</p>
+        <p class="bilan-final">Bonus : <?= formater_nombre($bonus) ?></p>
+        <p class="bilan-final">Score : <?= formater_nombre($_SESSION['escape']['score']) ?></p>
+        <?php if ($meilleur !== null) { ?>
+          <p class="bilan-final">Meilleur score : <?= formater_nombre($meilleur) ?></p>
+        <?php } ?>
 
         <div class="actions">
-          <!-- rejouer.php remet la progression à zéro -->
           <form method="post" action="rejouer.php">
             <button class="bouton" type="submit">Rejouer</button>
           </form>
