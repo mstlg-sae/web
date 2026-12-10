@@ -1,6 +1,7 @@
 <?php
 $root_folder = "./../../";
 include("./function/lib_escape.php");
+$meilleur = meilleur_score_escape($_SESSION['login']);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -39,6 +40,9 @@ include("./function/lib_escape.php");
         <li>La partie se termine quand les 8 bâtiments sont faits ou que le temps est écoulé.</li>
         <li>Score : 200 points par bâtiment, plus le temps restant en millisecondes, plus 1 000 points si tu réussis les 8 bâtiments.</li>
       </ul>
+      <?php if ($meilleur) { ?>
+        <p class="score-jeu">Ton meilleur score : <?= formater_nombre($meilleur) ?></p>
+      <?php } ?>
       <a class="bouton commencer" href="./map.php">Commencer</a>
       <?php if (isset($_GET['error']) && $_GET['error'] === "error_init") { ?>
         <p class="alerte" role="alert">Une erreur est survenue lors de l'initialisation de la partie. Réessaie dans un instant.</p>

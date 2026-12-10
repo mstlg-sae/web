@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("./../function/php_lib.php");
+$meilleur = is_logged() ? meilleur_score_escape($_SESSION['login']) : null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -38,6 +39,9 @@ include("./../function/php_lib.php");
           <article class="blocjeux">
             <h3>Escape Game</h3>
             <p>Sors de l'IUT en résolvant les énigmes des 8 bâtiments.</p>
+            <?php if ($meilleur) { ?>
+              <p>Ton meilleur score : <?= formater_nombre($meilleur) ?></p>
+            <?php } ?>
             <a href="./escape_game/index.php" class="bouton">Jouer</a>
           </article>
           <article class="blocjeux">
