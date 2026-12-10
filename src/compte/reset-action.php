@@ -11,7 +11,7 @@ if (isset($_POST["mdp"]) && isset($_POST["login"]) && isset($_POST["mdp_new"])){
             $password_hash_new = md5($_POST["mdp_new"]);
             $sql_request = "SELECT * FROM ".$table_user." WHERE username='".$login."' AND password='".$password_hash."'";
             $sql_request_role = "SELECT role from ".$table_role." WHERE username='".$login."'";
-            $sql_request_update = "UPDATE ".$table_user." SET password = ? WHERE username = '".$login."'"; # login deja escape  
+            $sql_request_update = "UPDATE ".$table_user." SET password = ? WHERE username = '".$login."'";
             $statment_update = $connect->prepare($sql_request_update);
             if (!$statment_update) {
                 disconnect($connect);
@@ -28,7 +28,6 @@ if (isset($_POST["mdp"]) && isset($_POST["login"]) && isset($_POST["mdp_new"])){
                 if ($actual_role != NULL){
                     $_SESSION['role'] = $actual_role[0];
                     if ($statment_update->execute()) {
-                        # deconnection de l'utilisateur puis renvoie sur la page de connection (index.php)
                         # la page de connection est uniquement accessible au non connecté donc on deconnecte
                         disconnect($connect);
                         include("./logout.php");
@@ -40,10 +39,7 @@ if (isset($_POST["mdp"]) && isset($_POST["login"]) && isset($_POST["mdp_new"])){
                         exit;
                     }
                 } else {
-                    # cas de l'echec du chargement du rôle, on deconnect puis renvoie erreur sur la page de connection ( Connection incomplète )
-                    # Chargement du code la page de deconnection mais sans un double renvoie logout.php -> index.php
                     include("./logout.php");
-                    # renvoie page de connection avec erreur dédié
                     header("Location: reset_mdp.php?error=no_role");
                     exit;
                 }

@@ -30,10 +30,8 @@ if (isset($_POST["mdp"]) && isset($_POST["login"])){
                         exit;
                     }
                 } else {
-                    # cas de l'echec du chargement du rôle, on deconnect puis renvoie erreur sur la page de connection ( Connection incomplète )
-                    # Chargement du code la page de deconnection mais sans un double renvoie logout.php -> index.php
+                    # logout.php est inclus directement pour éviter une double redirection
                     include("./logout.php");
-                    # renvoie page de connection avec erreur dédié
                     header("Location: index.php?error=no_role");
                     exit;
                 }

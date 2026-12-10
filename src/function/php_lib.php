@@ -1,17 +1,13 @@
 <?php
 mysqli_report(MYSQLI_REPORT_OFF);
-# -----
-# Variable global de tables et de bdd
 $base = "sae";
 $table_user = "Users";
 $table_role = "role";
 $base_role_signup = "user";
-# doublon mais pour la co escape game / non regression
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
 define('DB_PASS', '!sae26!');
 define('DB_NAME', 'sae'); 
-# -----
 function display($a) {
 	echo "<pre>";
 	print_r($a);
@@ -76,9 +72,6 @@ function connecter($host=NULL, $user=NULL, $pass=NULL){
     return $connection;
 }
 function is_logged(){
-    # Fonction qui renvoie sur la page de connection si l'utilisateur n'est pas connecter, 
-    # INPUT
-    # $login_page_location = Position de la page de connection par rapport à l'appel de la fonciton
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -88,7 +81,6 @@ function is_logged(){
     return 0;
 }
 function inject_profil_button($compte_location){
-    # Le bouton n'est "actif" (surligné) que sur les pages du dossier compte/
     $classe = '';
     if (strpos($_SERVER['SCRIPT_NAME'], '/compte/') !== false) {
         $classe = " class='actif'";
@@ -111,9 +103,6 @@ function inject_profil_button($compte_location){
     echo "<a href='".$page."'".$classe.">".$text."</a>";
 }
 function is_logged_redirect($login_page_location){
-    # Fonction qui renvoie sur la page de connection si l'utilisateur n'est pas connecter, 
-    # INPUT
-    # $login_page_location = Position de la page de connection par rapport à l'appel de la fonciton
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -123,9 +112,6 @@ function is_logged_redirect($login_page_location){
     }
 }
 function profil_page_onlogged($compte_location){
-    # Fonction qui renvoie sur la page de compte si l'utilisateur est connectée, 
-    # INPUT
-    # $login_page_location = Position du dossier de compte du site
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -175,7 +161,7 @@ function email_syntax_check(string $email): bool
     if ($tld === false) {
         return false;
     }
-    $tld = substr($tld, 1);  // retire le point
+    $tld = substr($tld, 1);
     return strlen($tld) >= 2 && ctype_alpha($tld);
 }
 ?>
