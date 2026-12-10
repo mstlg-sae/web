@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap');
 
 :root {
-  /* Couleurs */
   --bg:         #0f1015;
   --panel:      #1a1c24;
   --panel-2:    #181d29;
@@ -14,18 +13,13 @@
   --blue:       #4aa3ff;
   --red:        #ff5a5f;
 
-  /* Typographie */
   --pixel: 'Silkscreen', 'Courier New', monospace;
   --mono:  'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  /* Rythme */
   --gap: 15px;
 }
 
 
-/* ---------------------------------------------------------
-   02. RESET & BASE
-   --------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -60,17 +54,11 @@ img { max-width: 100%; }
 }
 
 
-/* ---------------------------------------------------------
-   03. MISE EN PAGE
-   --------------------------------------------------------- */
-
-/* Conteneur « oldstyle » (largeur de lecture) */
 .container {
   width: min(1100px, 100% - 48px);
   margin-inline: auto;
 }
 
-/* Conteneur « style.css » (largeur pleine) */
 .conteneur {
   width: 100%;
   max-width: 1500px;
@@ -80,17 +68,10 @@ img { max-width: 100%; }
 
 main { flex: 1; }
 
-/* Reproduit l'ancien `main { padding-block: 56px }` sans écraser
-   les espacements propres aux sections du nouveau design. */
 main > .container,
 main.container { padding-block: 56px; }
 
 
-/* ---------------------------------------------------------
-   04. EN-TÊTE & NAVIGATION
-   --------------------------------------------------------- */
-
-/* --- Variante oldstyle --- */
 .site-header { border-bottom: 1px solid var(--line); }
 
 .site-header .container {
@@ -102,7 +83,6 @@ main.container { padding-block: 56px; }
   padding-block: 18px;
 }
 
-/* --- Variante style.css --- */
 header { border-bottom: 2px solid var(--line); }
 
 header .conteneur {
@@ -112,7 +92,6 @@ header .conteneur {
   height: 114px;
 }
 
-/* --- Logo (commun) --- */
 .logo {
   display: flex;
   align-items: center;
@@ -134,7 +113,6 @@ header .conteneur {
   height: 50px;
 }
 
-/* Damier pixel de oldstyle */
 .logo-mark {
   width: 26px;
   height: 26px;
@@ -148,7 +126,6 @@ header .conteneur {
 .logo-mark i:nth-child(7) { background: var(--red); }
 .logo-mark i:nth-child(9) { background: var(--blue); }
 
-/* --- Navigation oldstyle (.nav) --- */
 .nav {
   display: flex;
   align-items: center;
@@ -174,7 +151,6 @@ header .conteneur {
 
 .nav a[aria-current="page"]::before { content: "> "; }
 
-/* --- Navigation style.css (nav) --- */
 nav {
   display: flex;
   align-items: center;
@@ -196,9 +172,6 @@ nav a.actif {
 }
 
 
-/* ---------------------------------------------------------
-   05. TITRES & UTILITAIRES
-   --------------------------------------------------------- */
 h1, h2, h3 {
   font-family: var(--pixel);
   font-weight: 700;
@@ -234,7 +207,6 @@ h1 {
   margin-block: 44px;
 }
 
-/* Sections « nouveau design » */
 .blocprincipal {
   padding: 100px 0 80px;
   border-bottom: 2px solid var(--line);
@@ -245,11 +217,6 @@ h1 {
 }
 
 
-/* ---------------------------------------------------------
-   06. GRILLES
-   --------------------------------------------------------- */
-
-
 .bloc {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -258,19 +225,6 @@ h1 {
 }
 
 
-/* ---------------------------------------------------------
-   07. CARTES & BLOCS
-   --------------------------------------------------------- */
-
-/* --- Cartes oldstyle --- */
-
-
-
-
-
-
-
-/* --- Blocs de jeux style.css --- */
 .blocjeux {
   background: var(--panel-2);
   border: 2px solid var(--line);
@@ -290,11 +244,6 @@ h1 {
 }
 
 
-/* ---------------------------------------------------------
-   08. BOUTONS
-   --------------------------------------------------------- */
-
-/* --- Bouton « outline pixel » (oldstyle) --- */
 .btn {
   font: inherit;
   font-family: var(--pixel);
@@ -315,7 +264,6 @@ h1 {
   border-color: var(--accent);
 }
 
-/* --- Bouton plein (style.css) --- */
 .bouton {
   display: block;
   background: var(--accent);
@@ -349,9 +297,6 @@ h1 {
 }
 
 
-/* ---------------------------------------------------------
-   09. FORMULAIRES
-   --------------------------------------------------------- */
 .formulaire {
   max-width: 480px;
   margin: 0 auto;
@@ -398,9 +343,6 @@ h1 {
 .formulaire .bas a { color: var(--accent); }
 
 
-/* ---------------------------------------------------------
-   10. PROFIL
-   --------------------------------------------------------- */
 .player {
   font-family: var(--pixel);
   font-weight: 700;
@@ -435,14 +377,9 @@ footer .conteneur {
 
 
 
-/* ---------------------------------------------------------
-   12. RESPONSIVE & PRÉFÉRENCES
-   --------------------------------------------------------- */
 @media (max-width: 900px) {
-  /* Grilles */
   .bloc { grid-template-columns: 1fr; }
 
-  /* En-tête style.css */
   header .conteneur {
     flex-direction: column;
     height: auto;
@@ -459,7 +396,6 @@ footer .conteneur {
 
   h1 { font-size: 34px; }
 
-  /* Pied de page style.css */
   footer .conteneur {
     flex-direction: column;
     justify-content: center;
@@ -484,13 +420,8 @@ footer .conteneur {
   * { transition: none !important; }
 }
 
-/* ---------------------------------------------------------
-   13. DESIGN UNIFIÉ — toutes les pages
-   --------------------------------------------------------- */
 html { scroll-behavior: smooth; }
 
-/* Un seul conteneur visuel, même si les pages historiques
-   utilisent encore .container ou .conteneur. */
 .container, .conteneur {
   width: min(1180px, calc(100% - 40px));
   max-width: 1180px;
@@ -552,7 +483,6 @@ main > .conteneur { padding-block: 0; }
 .blocprincipal p { margin-top: 12px; }
 .selection { padding: 56px 0 80px; }
 
-/* Cartes, formulaires et boutons partagent les mêmes finitions. */
 .blocjeux { min-width: 0; height: 100%; }
 footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur {
   min-height: 72px;
@@ -584,6 +514,5 @@ footer .container, footer .conteneur, .site-footer .container, .site-footer .con
   footer .container, footer .conteneur, .site-footer .container, .site-footer .conteneur { justify-content: center; text-align: center; }
 }
 
-/* Bouton pleine largeur (formulaires) */
 .pleine-largeur { width: 100%; }
 
